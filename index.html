@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Bottle Weaning Age — Evidence Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef3f1; --ink:#16211e; --muted:#5a6b66;
+  --line:#d8e0dc; --teal:#0f766e; --teal-d:#0b4f4a; --amber:#b45309; --red:#b42318;
+  --amber-bg:#fef6e7; --red-bg:#fef1f0; --teal-bg:#e6f4f1; --gold:#8a6d1b;
+  --shadow:0 1px 3px rgba(16,40,35,.08),0 8px 24px rgba(16,40,35,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1513;--surface:#16201d;--surface2:#1c2a26;--ink:#e8efec;--muted:#9db0a8;--line:#2a3a35;--teal:#2dd4bf;--teal-d:#5eead4;--amber:#fbbf24;--red:#f87171;--amber-bg:#2a2110;--red-bg:#2c1715;--teal-bg:#12332e;--shadow:none}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,summary,a{min-height:2rem}
+a{color:var(--teal-d);text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.15;margin:0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:700;margin:28px 0 8px}
+p{margin:10px 0}
+.small{font-size:.88rem;color:var(--muted)}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.86em}
+/* hero */
+.hero{padding:44px 0 8px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1{font-size:clamp(2.4rem,6.5vw,4rem);font-weight:700;letter-spacing:-.02em;margin:10px 0 14px;max-width:16ch}
+.lede{font-family:Newsreader,Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.4rem);line-height:1.5;color:var(--muted);max-width:68ch}
+.verdict{background:var(--teal-d);color:#eafffa;border-radius:16px;padding:26px 28px;margin:28px 0;box-shadow:var(--shadow)}
+@media(prefers-color-scheme:dark){.verdict{background:#0b3b36}}
+.verdict h2{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.verdict p{color:#d7f0ea;max-width:75ch}
+.verdict strong{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-family:Newsreader,serif;font-size:1.9rem;line-height:1;color:var(--teal-d)}
+.stat span{font-size:.86rem;color:var(--muted);line-height:1.45;display:block;margin-top:6px}
+/* gradient */
+.grad{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0;box-shadow:var(--shadow)}
+.grad-bar{height:26px;border-radius:99px;background:linear-gradient(90deg,#14b8a6 0%,#84cc16 30%,#eab308 55%,#f97316 78%,#dc2626 100%);position:relative;margin:18px 0 8px}
+.grad-ticks{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted)}
+.grad-labels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;font-size:.9rem}
+.grad-labels div{border-top:3px solid var(--line);padding-top:8px}
+.grad-labels b{display:block}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:28px -20px 0;padding:10px 20px;display:flex;gap:6px;flex-wrap:wrap}
+nav.toc a{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:500}
+nav.toc a:hover{border-color:var(--teal);color:var(--teal-d)}
+section{padding-top:52px;scroll-margin-top:64px}
+@media(max-width:760px){section{scroll-margin-top:150px}}
+.sec-head{display:flex;gap:16px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:1rem}
+.callout{border-radius:14px;padding:18px 20px;margin:18px 0;border:1px solid var(--line);background:var(--surface)}
+.callout.amber{background:var(--amber-bg)} .callout.teal{background:var(--teal-bg)} .callout.red{background:var(--red-bg)}
+.callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;vertical-align:middle}
+.tag.strong{background:var(--teal);color:#fff}.tag.mod{background:#d97706;color:#fff}.tag.weak{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}.tag.none{background:var(--red);color:#fff}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0;font-size:.93rem}
+.tbl th{text-align:left;background:var(--surface2);padding:12px 14px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tbl td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr td:first-child{font-weight:600}
+.or{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+/* study cards */
+.studies{display:grid;gap:12px;margin:16px 0}
+.study{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.study h4{margin:0 0 4px;font-size:1.02rem}
+.study .meta{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.study p{margin:6px 0;font-size:.96rem}
+.effect{display:inline-block;background:var(--teal-bg);color:var(--teal-d);font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem;padding:4px 10px;border-radius:8px;margin:4px 6px 4px 0}
+.effect.warn{background:var(--amber-bg);color:var(--amber)} .effect.null{background:var(--surface2);color:var(--muted)}
+.caveat{font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+/* bars */
+.bars{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+.bar-row{display:grid;grid-template-columns:170px 1fr 64px;gap:12px;align-items:center;margin:12px 0;font-size:.92rem}
+.bar-track{height:22px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;background:var(--teal)}
+.bar-fill.mid{background:#d97706}.bar-fill.high{background:var(--red)}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right}
+ul{padding-left:22px} li{margin:7px 0}
+.timeline{border-left:2px solid var(--line);margin:18px 0 18px 8px;padding-left:24px}
+.timeline div{position:relative;margin:0 0 20px}
+.timeline div::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid var(--bg)}
+.timeline b.year{font-family:"IBM Plex Mono",monospace;color:var(--teal-d)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;padding:10px 0;display:flex;align-items:center}
+.src{font-size:.88rem}
+.src li{margin:9px 0;overflow-wrap:anywhere}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){
+  .stats{grid-template-columns:1fr 1fr}
+  .grad-labels{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:118px 1fr 56px;font-size:.85rem}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl thead{display:none}
+  .tbl tr{border-top:1px solid var(--line);padding:8px 0}
+  .tbl td{border-top:none;padding:5px 14px}
+  .verdict{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Evidence review · Read 27 Dec 2026</div>
+  <h1>When should the bottle go?</h1>
+  <p class="lede">The 12–18-month weaning recommendation, examined outcome by outcome: where it came from, what the studies actually measured, how large the effects are, and where the evidence runs out.</p>
+
+  <div class="verdict">
+    <h2>The short answer</h2>
+    <p><strong>No trial has ever randomised children to different weaning ages.</strong> The 12–18-month target (outer limit ~24 months) is <strong>expert consensus</strong> built on observational risk associations and developmental readiness — cup skills emerging around 6–12 months, open-cup drinking by ~2 years — plus precaution. No guideline cites a direct trial of weaning age, because none was found.</p>
+    <p>Risk does not switch on at 12, 15, or 18 months. Across outcomes the pattern is <strong>dose, duration, and pattern of use</strong>: night-time / on-demand use, sweetened contents, and large milk volumes (&gt;~500&nbsp;mL/day) carry the clearest risk. A single daytime bottle of milk at 13–18 months, in a child eating iron-rich solids with fluoride toothbrushing, is a much smaller exposure than the exposures in the positive studies.</p>
+    <p>The strongest, most coherent cases are <strong>iron deficiency via excess cow’s-milk volume</strong> and <strong>early childhood caries via prolonged / nocturnal sugar exposure</strong> — both largely mediated by <em>what and how much</em> is in the bottle and <em>when</em>, rather than the container alone. Obesity evidence is consistent but modest and confounded, and the one adequate RCT was null for weight. Speech-delay evidence for bottle duration specifically is <strong>weak</strong>.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>0</b><span>trials randomising weaning <em>age</em> found. Randomised evidence tests counselling to wean earlier only.</span></div>
+    <div class="stat"><b>1978</b><span>origin: joint AAP / American Academy of Pedodontics statement on nursing-bottle caries.</span></div>
+    <div class="stat"><b>&gt;24 mo</b><span>where caries and iron signals become consistent — especially nocturnal, high-volume, or sweetened.</span></div>
+    <div class="stat"><b>~500 mL</b><span>per-day cow’s-milk cap after 12 months in Canadian guidance (max ~720–750 mL), any container.</span></div>
+  </div>
+
+  <div class="grad" aria-label="Risk gradient by age and pattern of use">
+    <strong>Not a cliff — a gradient</strong>
+    <p class="small" style="margin:4px 0 0">How the evidence actually behaves with age and pattern of use. Contents and timing move a child along this bar more than the calendar does.</p>
+    <div class="grad-bar"></div>
+    <div class="grad-ticks"><span>6 mo · cup introduced</span><span>12 mo</span><span>18 mo</span><span>24 mo</span><span>36 mo</span></div>
+    <div class="grad-labels">
+      <div><b>Lower exposure</b>Daytime milk with meals, iron-rich solids, fluoride brushing. Bottle limited to first year: no increased caries severity (Alevra 2026).</div>
+      <div><b>Gradual rise</b>Continuation beyond 12 months: gradual increase in caries; iron signal emerges ~16–18 months when milk volume is high.</div>
+      <div><b>Consistent harm signals</b>Beyond 24 months, especially bottle in bed, sweetened contents, or ~1 litre of cow’s milk a day.</div>
+    </div>
+  </div>
+  <p class="small">Basis: search-index extracts of primary papers, guidelines, and systematic reviews read 2026-12-27; no live-browser verification. Effect sizes are as reported in those extracts. This is an evidence summary, not medical advice for a specific child.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#grading">Grading</a><a href="#guidelines">1 · Guidelines</a><a href="#caries">2 · Caries</a><a href="#iron">3 · Iron</a><a href="#obesity">4 · Obesity</a><a href="#oral">5 · Mouth &amp; speech</a><a href="#limits">6 · Limits &amp; RCTs</a><a href="#synthesis">Synthesis</a><a href="#sources">Sources</a>
+</nav>
+
+<section id="grading">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Bottom-line evidence grading</h2></div>
+  <p>Association strength is not causal confidence. This table separates them, outcome by outcome, before the detail.</p>
+  <table class="tbl">
+    <thead><tr><th>Outcome</th><th>Association</th><th>Causal confidence</th><th>What drives it</th><th>Threshold evidence</th></tr></thead>
+    <tbody>
+      <tr><td>ECC — nocturnal / sweetened bottle</td><td>Moderate<br><span class="or">RR ~1.4</span> free-sugar bottle; larger ORs in selected samples</td><td><span class="tag mod">Moderate</span> for sugar + night pattern; low for container alone</td><td>Free sugars / lactose pooling, low saliva, fluoride &amp; brushing</td><td>Gradient &gt;12 mo, clearest <strong>&gt;24 mo + night</strong>; no 12-vs-18 cliff</td></tr>
+      <tr><td>ECC — daytime milk bottle, 12–18 mo</td><td>Weak–moderate, inconsistent<br><span class="or">OR 1.15, NS</span> pooled night-bottle, cohort/case-control set</td><td><span class="tag weak">Low</span></td><td>Contents, frequency, hygiene</td><td>None specific</td></tr>
+      <tr><td>Iron deficiency / IDA</td><td>Moderate–strong, dose–response<br><span class="or">OR 2.8</span> at 24–48 mo; <span class="or">OR 6.0</span> daytime bottle, severe IDA vs sufficient</td><td><span class="tag mod">Moderate</span> — volume-mediated; mechanism + gradient + extreme phenotype</td><td>Cow’s-milk volume &gt;500–750 mL/day displacing iron foods; calcium/casein absorption inhibition; occult blood loss mainly &lt;12 mo</td><td>Rises with duration/volume; adjusted signal from ~16–18 mo (Sutcliffe)</td></tr>
+      <tr><td>Overweight / obesity</td><td>Moderate consistency, small effect<br><span class="or">OR 1.33</span> bottle at 24 mo → obesity at 5.5 y; +3% odds/month</td><td><span class="tag weak">Low–moderate</span>; RCT null for weight at 24 mo</td><td>Liquid calories, bedtime bottle, self-regulation; SES / parental BMI confounding</td><td>Bottle at 24 mo studied; 12 vs 18 mo not isolated</td></tr>
+      <tr><td>Malocclusion</td><td>Moderate for breastfeeding-vs-not; weak–moderate bottle-specific</td><td><span class="tag weak">Low</span> — pacifier/thumb confounding</td><td>Sucking mechanics/duration, non-nutritive habits; posterior crossbite &gt; open bite/overjet</td><td>No bottle threshold; habits &gt;2–3 y most implicated; anterior open bite often self-corrects 50–100% (very low certainty)</td></tr>
+      <tr><td>Speech / articulation delay</td><td>Weak — one small cross-sectional study; pacifier/finger stronger</td><td><span class="tag none">Very low</span></td><td>Hypothesised oral-motor mechanism; confounding</td><td>None</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="guidelines">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Guideline origins &amp; consensus</h2></div>
+  <p>The recommendation originates in <strong>dentistry, not nutrition trials</strong>. Current positions differ in the exact month — itself a sign of consensus rather than a measured threshold. The target has moved around 12 / 15 / 18 months over decades.</p>
+
+  <div class="timeline">
+    <div><b class="year">1978</b> — American Academy of Pedodontics (now AAPD) and AAP issue a joint statement, “Juice in Ready-to-Use Bottles and Nursing Bottle Caries,” concluding nursing-bottle caries could be avoided if bottle feedings were discontinued soon after the first birthday. The current AAPD early-childhood-caries policy is a revision of that lineage. <a href="https://pre-prod.aapd.org/research/oral-health-policies--recommendations/early-childhood-caries-classifications-consequences-and-preventive-strategies/">AAPD ECC policy</a> · <a href="https://pre-prod.aapd.org/globalassets/media/policies_guidelines/p_eccclassifications.pdf">policy PDF</a></div>
+    <div><b class="year">Older AAP</b> — guidance cited in the literature said wean by <strong>15 months</strong> (Kahn/Bonuck pilot, citing AAP).</div>
+    <div><b class="year">Today</b> — AAP 12 months (firm wording) / 12–18 months (parent guidance); AAPD 12–18 (cited elsewhere as 12–15); NHS discourage from 1 year; Canada 12–15 months; USDA cited at 18 months; WHO: no equivalent month cutoff found.</div>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>Body</th><th>Position</th><th>Rationale / notes</th></tr></thead>
+    <tbody>
+      <tr><td>AAP</td><td>Cup from ~6 months, complete transition <strong>12–18 months</strong>, open cup by ~2 years (HealthyChildren, via secondary summaries). Health-supervision material is firmer: “Weaning from a bottle by <strong>12 months</strong> avoids the consequences of prolonged bottle use (ie, iron deficiency, excessive weight gain, and tooth decay)”; warns a sippy cup may not reduce risks.</td><td><a href="https://www.aap.org/en/patient-care/newborn-infant-and-early-childhood-nutrition/newborn-and-infant-health-assessment-and-promotion/health-supervision-visit-12-months/">AAP 12-month health supervision</a></td></tr>
+      <tr><td>AAPD</td><td>Avoid “baby bottle use after <strong>12–18 months</strong>”; no sugar-sweetened beverages in a bottle / no-spill cup; avoid ad-libitum breastfeeding after tooth eruption plus other carbohydrates. Other papers cite AAPD as <strong>12–15 months</strong>.</td><td>Dental origin, 1978 lineage. Bably et al. summary: “AAP recommends weaning by 12 months; AAPD 12–15 months; USDA 18 months.” <a href="https://pubmed.ncbi.nlm.nih.gov/34551266/">PubMed 34551266</a></td></tr>
+      <tr><td>NHS (UK)</td><td>Introduce open / free-flow cup from ~6 months; “Once your baby is <strong>1 year old</strong>, feeding from a bottle should be discouraged.”</td><td><a href="https://111.wales.nhs.uk/livewell/pregnancy/Weaningdrinks/">NHS Wales — drinks &amp; cups</a></td></tr>
+      <tr><td>CPS / Canada</td><td>Caring for Kids caps milk after 12 months at <strong>16–24 oz (500–720 mL)/day</strong> — excess fills the child and may cause iron-deficiency anaemia. Canadian clinical guidance lists “bottle use beyond 12–15 mo” as a risk factor; bottles discontinued at <strong>12–15 months or earlier</strong>, milk/juice/water from an open cup, cow’s milk <strong>500–750 mL/day</strong>.</td><td><a href="https://caringforkids.cps.ca/handouts/healthy-living/weaning_breastfeeding">Caring for Kids (CPS)</a> · <a href="https://www.cmaj.ca/content/185/14/1237">CMAJ iron-deficiency review</a>. Parkin et al. likewise: discontinue by 12–15 months (§3).</td></tr>
+      <tr><td>WHO</td><td><strong>No equivalent 12–18-month bottle-weaning cutoff was found.</strong> Complementary-feeding guidance emphasises continued breastfeeding to 2 years or beyond, clean cups/bowls, and <strong>avoiding feeding bottles because they are difficult to keep clean</strong>.</td><td>Hygiene / breastfeeding-protection rationale, mainly low-resource settings — not a dental/iron age threshold. <a href="https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/ARE-CH-38-03-OPERATIONALGUIDANCE-2018-eng-CPG-Complementary-Feeding-Protocol.pdf">WHO complementary-feeding protocol (PDF)</a></td></tr>
+      <tr><td>ESPGHAN</td><td>Summary of its position paper + WHO 2023 guideline: by <strong>12 months</strong> infants should drink <strong>mainly</strong> from a cup / training cup rather than a bottle.</td><td><a href="https://www.espghan.org/dam/jcr:ea5c9b57-9315-44b7-b9a0-149511b96654/ESPGHAN%20Infant%20Feeding%20Campaign%20-%20Guidance%20Summary.pdf">ESPGHAN guidance summary (PDF)</a></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout amber">
+    <p><strong>Basis of the cutoff:</strong> developmental milestone (cup skills ~6–12 months; open-cup drinking by ~2 years) + the observational associations below + precaution. <strong>No direct trial of weaning age, and no guideline cites one.</strong> Presenting 12, 15, or 18 months as a biologically proven cliff overstates the evidence.</p>
+  </div>
+</section>
+
+<section id="caries">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Dental health — early childhood caries</h2></div>
+  <p><strong>Contents and timing dominate:</strong> sweetened drinks / juice in a bottle (free sugars) &gt; prolonged nocturnal milk / formula / breast-milk pooling during sleep (low saliva, substrate held against upper incisors) &gt; daytime milk with meals followed by brushing. Water in a bottle carries no cariogenic substrate. There is no clean &lt;12 vs 12–18 vs 18–24-month causal dose curve; the gradient steepens <strong>beyond 24 months and at night</strong>. Fluoride, brushing from first tooth, dietary sugar frequency, and SES are major confounders/mediators rarely fully controlled.</p>
+
+  <div class="studies">
+    <article class="study">
+      <h4>Alevra, Lygidakis &amp; Lygidakis 2026 — duration gradient</h4>
+      <div class="meta">Eur Arch Paediatr Dent · PRISMA, PROSPERO CRD420251186608 · 12 observational studies (2 prospective cohorts, 10 cross-sectional) · n=6,955 · ≤71 months</div>
+      <p>Bottle-feeding limited to the first year was <strong>not</strong> associated with increased caries severity; continuation beyond 12 months showed a gradual increase; <strong>beyond 24 months a consistent, clinically relevant increase</strong>. Nocturnal bottle-feeding amplified risk, especially beyond 24 months, with dose–response.</p>
+      <span class="effect warn">Certainty: low to very low</span>
+      <p class="caveat">Observational design, heterogeneous exposure definitions, residual confounding. Full text / effect sizes by duration band could not be verified — abstract-level extract only. <a href="https://www.epistemonikos.org/en/documents/f21a2212ad6295474a44a5493d12ca0e892e6cab">Epistemonikos record</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Moynihan et al. 2019 — free sugars in the bottle</h4>
+      <div class="meta">WHO-commissioned systematic review · 133 studies</div>
+      <p>Bottles containing <strong>free sugars</strong> (fruit juice / soft drinks) at 12 months increased severe ECC. Breastfeeding up to 2 years did <strong>not</strong> increase ECC risk on best available evidence, with low-certainty increased risk beyond 2 years.</p>
+      <span class="effect">Severe ECC RR 1.41 (95% CI 1.08–1.86)</span><span class="effect warn">Low certainty · 31 studies, mostly cross-sectional</span>
+      <p class="caveat"><a href="https://www.nationalelfservice.net/dentistry/caries/early-childhood-caries-modifiable-risk-factors/">National Elf Service summary</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Avila et al. 2015 — breastfed vs bottle-fed (infancy, not weaning age)</h4>
+      <div class="meta">PLoS One systematic review / meta-analysis · 7 studies (5 cross-sectional, 1 case-control, 1 cohort)</div>
+      <p>Breastfed children had less caries than bottle-fed; 4 studies positive, 3 null. This contrasts <em>feeding mode in infancy</em>, not weaning age — it cannot locate a 12- vs 18-month threshold.</p>
+      <span class="effect">OR 0.43 (0.23–0.80)</span>
+      <p class="caveat"><a href="https://pubmed.ncbi.nlm.nih.gov/26579710/">PubMed 26579710</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Tham et al. 2015 — the breast-milk counterpoint</h4>
+      <div class="meta">Acta Paediatrica meta-analysis · 63 papers</div>
+      <p>More vs less breastfeeding to 12 months was protective; breastfeeding &gt;12 vs &lt;12 months, and especially &gt;12 months plus nocturnal/frequent feeding, was associated with more caries. The Moynihan-vs-Tham disagreement illustrates confounding sensitivity.</p>
+      <span class="effect">To 12 mo OR 0.50 (0.25–0.99)</span><span class="effect warn">&gt;12 mo OR 1.99 (1.35–2.95)</span><span class="effect warn">&gt;12 mo + nocturnal OR 7.14 (3.14–16.23)</span>
+      <p class="caveat">High heterogeneity (I² 69–87%); authors note unmeasured confounding by dietary sugars and oral hygiene. <a href="https://pubmed.ncbi.nlm.nih.gov/26206663">PubMed 26206663</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Kirthiga et al. 2019 — null when restricted to stronger designs</h4>
+      <div class="meta">Pediatr Dent · 89 case-control/cohort studies · n=1,352,097</div>
+      <p>In the pooled table, night bottle feeding and non-milk liquids in the bottle were <strong>null / imprecise</strong> when restricted to case-control/cohort designs, while prior dentinal caries and mutans streptococci dominated.</p>
+      <span class="effect null">Night bottle OR 1.15 (0.44–3.04), I²=87% · 3 studies, n=592</span><span class="effect null">Other liquids OR 1.27 (0.83–1.94)</span><span class="effect">Prior dentinal caries OR 4.21</span><span class="effect">Mutans streptococci OR 3.83</span>
+      <p class="caveat"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7100045/">PMC7100045</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Southern Italy 2026 — extreme pattern, selected sample</h4>
+      <div class="meta">Retrospective · n=248 · ECC prevalence 62.5% in a referred clinic sample</div>
+      <p>Night-time feeding duration showed dose–response, risk exceeding twelvefold beyond 24 months; sugar-rich diet OR 4.14.</p>
+      <p class="caveat">High-risk selected sample, recall-based — not generalisable absolute risk. <a href="https://www.mdpi.com/2227-9067/13/4/489">MDPI 2227-9067/13/4/489</a></p>
+    </article>
+  </div>
+
+  <div class="callout teal">
+    <p><strong>Daytime vs bedtime, by contents:</strong> juice / sweetened drinks in a bottle are the clearest caries exposure at any age; nocturnal milk, formula, or breast milk pooling in sleep is next; daytime milk with meals plus brushing is the smallest. The container matters mainly because it enables prolonged, on-demand, in-bed contact with substrate.</p>
+  </div>
+</section>
+
+<section id="iron">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Iron deficiency &amp; nutritional displacement</h2></div>
+  <p>This is the most mechanistically coherent outcome — and the mediator is <strong>milk volume</strong>.</p>
+
+  <div class="bars">
+    <strong>Brotanek et al. 2005 — iron deficiency by bottle duration</strong>
+    <p class="small">NHANES III, n=2,121, ages 1–3 years. Cross-sectional; duration recalled.</p>
+    <div class="bar-row"><span>Bottle ≤12 mo</span><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div><span class="bar-val">3.8%</span></div>
+    <div class="bar-row"><span>Bottle 13–23 mo</span><div class="bar-track"><div class="bar-fill mid" style="width:93%"></div></div><span class="bar-val">11.5%</span></div>
+    <div class="bar-row"><span>Bottle 24–48 mo</span><div class="bar-track"><div class="bar-fill high" style="width:100%"></div></div><span class="bar-val">12.4%</span></div>
+    <p class="small">p&lt;.001 across groups. Multivariate OR 2.8 (1.3–6.0) for bottle-feeding 24–48 months. Mexican-American ethnicity OR 2.9 (1.5–5.6); still bottle-fed at 24–48 months: 36.8% Mexican-American vs 16.9% white and 13.8% Black children. Diet/SES confounding possible, but a dose gradient is present. <a href="https://pubmed.ncbi.nlm.nih.gov/16275794/">PubMed 16275794</a></p>
+  </div>
+
+  <div class="studies">
+    <article class="study">
+      <h4>Sutcliffe et al. 2006 — age modifies, volume mediates</h4>
+      <div class="meta">Toronto, cross-sectional · n=150 · 12–38 months · iron depletion = ferritin &lt;10 µg/L</div>
+      <p>Depletion 37% bottle-fed vs 18% cup-fed. The adjusted association emerged after 16 months and grew with age. Milk &gt;16 oz/day: 67% of bottle-fed vs 32% of cup-fed children (p&lt;.001). Authors: age modifies the association; <strong>milk volume likely mediates it</strong>.</p>
+      <span class="effect">Crude RR 1.81 (1.09–3.01)</span><span class="effect">At 18 mo RR 1.31 (1.24–1.47)</span><span class="effect warn">At 24 mo RR 2.50 (2.46–2.53)</span>
+      <p class="caveat"><a href="https://pubmed.ncbi.nlm.nih.gov/17088513/">PubMed 17088513</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Parkin et al. 2016 — severe IDA and the litre-a-day pattern</h4>
+      <div class="meta">Public Health Nutrition · Canadian surveillance severe IDA n=201 (mean Hb 55.1 g/L) vs TARGet Kids! iron-sufficient n=597</div>
+      <p>Median cow’s milk <strong>1,065 vs 500 mL/day</strong>. Daytime bottle 78% vs 43%; bottle in bed 60% vs 21%. Recommendations: ≤500 mL/day after 1 year, bottle discontinued 12–15 months, no bottle in bed.</p>
+      <span class="effect warn">Daytime bottle OR 6.0 (4.0–8.9)</span><span class="effect warn">Bottle in bed OR 6.5 (4.4–9.5)</span>
+      <p class="caveat">Extreme-phenotype comparison inflates ORs versus population risk; still, the litre-a-day pattern is clinically real. <a href="https://pubmed.ncbi.nlm.nih.gov/26027426/">PubMed 26027426</a> · <a href="https://www.sickkids.ca/en/news/archive/2015/adjusting-feeding-practices-may-help-prevent-iron-deficiency-anaemia/">SickKids summary</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Maguire et al. 2013 — ferritin falls with each cup</h4>
+      <div class="meta">TARGet Kids! · n=1,311 · 2–5 years · cross-sectional</div>
+      <p>Each additional cup (250 mL) of cow’s milk: ~3.6% lower ferritin, 6.5% higher 25-OH vitamin D. <strong>2 cups (500 mL)/day</strong> maintained vitamin D &gt;75 nmol/L with minimal ferritin cost for most children. Among bottle users, milk did not raise vitamin D and ferritin fell more steeply.</p>
+      <p class="caveat"><a href="https://ouci.dntb.gov.ua/en/works/9Q2B2z67/">Study record</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Carlson et al. 1997 — persistence beyond 2 years</h4>
+      <div class="meta">Southeast Asian toddlers n=35 vs 73 others · 5–30 months</div>
+      <p>All 17 Southeast Asian toddlers still bottle-fed at the 2nd birthday vs 10/21 others; elevated zinc-protoporphyrin/heme 60% vs 14%. Bottle persistence &gt;2 years was associated with iron deficiency in that group.</p>
+      <p class="caveat"><a href="https://pubmed.ncbi.nlm.nih.gov/9265857/">PubMed 9265857</a></p>
+    </article>
+  </div>
+
+  <h3>Mechanisms (Ziegler 2011 review)</h3>
+  <ul>
+    <li><strong>Displacement — probably most important.</strong> Cow’s milk is very low in iron (~0.5 mg/L) and displaces iron-rich solids.</li>
+    <li><strong>Absorption inhibition.</strong> Calcium/casein inhibit non-heme iron absorption.</li>
+    <li><strong>Occult intestinal blood loss</strong> in ~40% of infants fed cow’s milk — but this <strong>diminishes with age and ceases after ~1 year</strong>, so it explains early cow’s-milk introduction better than bottle use at 18–24 months. <a href="https://pubmed.ncbi.nlm.nih.gov/22043881/">PubMed 22043881</a></li>
+  </ul>
+
+  <div class="callout amber">
+    <p><strong>Do cup-fed toddlers drinking the same volume share the risk?</strong> Almost certainly yes for the volume-mediated part: Maguire’s ferritin gradient is by mL/day, Sutcliffe identifies volume as mediator, and guidelines cap mL/day regardless of container. The bottle’s added effect is behavioural — easier, faster, on-demand, in-bed consumption and poorer self-regulation, so bottle users more often exceed 16–24 oz/day; Maguire’s steeper ferritin slope in bottle users is consistent with that (or with unmeasured diet differences).</p>
+    <p><strong>No study was found holding volume/contents constant and randomising container.</strong> A valved sippy cup used all day plausibly replicates the bottle pattern (AAP: a sippy may not reduce risks). Conversely, iron-fortified formula in a bottle is not equivalent to cow’s milk for iron — contents matter.</p>
+  </div>
+</section>
+
+<section id="obesity">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Pediatric overweight &amp; obesity</h2></div>
+  <p>Consistent small association — roughly <span class="or">OR ~1.3</span> for bottle use at 24 months, ~3% higher odds per additional month — with a plausible mechanism (excess liquid calories, poor satiety/self-regulation, bedtime calories). ECLS-B confounder control is good but there are no diet/activity data, and the only adequate RCT did not move weight by 24 months. <strong>Associative, possibly partly causal via calories; not proof that weaning at 12 vs 18 months changes obesity risk.</strong></p>
+
+  <div class="bars">
+    <strong>Gooze, Anderson &amp; Whitaker 2011 — obesity at 5.5 years by bottle use at 24 months</strong>
+    <p class="small">ECLS-B, n=6,750 US children born 2001; bottle use at 24 months in 22.3%. Obesity = BMI ≥95th percentile.</p>
+    <div class="bar-row"><span>No bottle at 24 mo</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span class="bar-val">16.1%</span></div>
+    <div class="bar-row"><span>Bottle at 24 mo</span><div class="bar-track"><div class="bar-fill mid" style="width:100%"></div></div><span class="bar-val">22.9%</span></div>
+    <p class="small">Adjusted OR 1.33 (1.05–1.68), controlling sociodemographics, maternal obesity/smoking, breastfeeding, solids timing, screen time, birth and 9-month weight. No activity or detailed diet data; parental report of bottle use. <a href="https://www.jpeds.com/article/S0022-3476(11)00242-3/abstract">J Pediatr abstract</a></p>
+  </div>
+
+  <div class="studies">
+    <article class="study">
+      <h4>Bonuck, Kahn &amp; Schechter 2004 — per-month gradient</h4>
+      <div class="meta">NHANES III · n=3,027 · 3–5 years · mean weaning age 18.78 months</div>
+      <p>Each additional month of bottle use ≈ <strong>3% higher odds of a higher BMI category</strong> (adjusted). Mean weaning ~18 months (BMI &lt;85th percentile), 19 months (85–95th), &gt;22 months (&gt;95th).</p>
+      <p class="caveat">Retrospective recall of weaning age; cross-sectional outcome. <a href="https://pubmed.ncbi.nlm.nih.gov/15248006/">PubMed 15248006</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Bably et al. 2021 — WIC longitudinal cohort</h4>
+      <div class="meta">WIC ITFPS-2 longitudinal · 34% bottle &gt;12 mo, 13% &gt;18 mo (analytic n not verified)</div>
+      <p>Later cessation was associated with Hispanic ethnicity, multiparity, low income/education, higher caregiver weight, and no breastfeeding initiation. Adjusted BMI-for-age percentile at 36 months: <strong>+0.47 per additional month</strong> of bottle use.</p>
+      <p class="caveat">The confounder list is also a list of obesity risk factors — residual confounding is the central threat. <a href="https://pubmed.ncbi.nlm.nih.gov/34551266/">PubMed 34551266</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Gibbs &amp; Forste 2014 — bedtime bottle and early solids</h4>
+      <div class="meta">ECLS-B · n=8,030</div>
+      <p>Putting the infant to bed with a bottle and early solids increased obesity likelihood at 24 months; feeding practices mediated the SES–obesity association; predominantly formula-fed in the first 6 months ≈2.5× obesity vs predominantly breast milk.</p>
+      <p class="caveat"><a href="https://pubmed.ncbi.nlm.nih.gov/23554385/">PubMed 23554385</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Safer et al. 2001 — counter-evidence: compensation</h4>
+      <div class="meta">n=165 · only 14 bottle users at 3.5 years · high-SES</div>
+      <p>Bottle users drank more milk (575 vs 324 mL/day) but showed <strong>no difference</strong> in total calories, iron intake, BMI, or fat calories — milk calories can be compensated.</p>
+      <p class="caveat">Small and underpowered. <a href="https://pubmed.ncbi.nlm.nih.gov/11583046/">PubMed 11583046</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Bonuck et al. 2014 — the RCT: behaviour changed, weight did not</h4>
+      <div class="meta">J Pediatr RCT · n=300 · 12-month-olds drinking &gt;2 bottles/day · WIC counselling vs control · 1-year follow-up</div>
+      <p>Intervention reduced any bottle use, milk-bottle calories, and total calories — but overweight (&gt;85th percentile weight-for-length) was unchanged. Sippy-cup use rose as bottle use fell, possibly attenuating the effect.</p>
+      <span class="effect">Any bottle use OR 0.23 (0.08–0.61)</span><span class="effect">Milk-bottle calories OR 0.36 (0.18–0.74)</span><span class="effect null">Overweight OR 1.02 (0.5–2.0) — null</span>
+      <p class="caveat"><a href="https://www.ovid.com/journals/jped/abstract/10.1016/j.jpeds.2013.09.029~bottle-weaning-intervention-and-toddler-overweight?redirectionsource=fulltextview">J Pediatr abstract (Ovid)</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="oral">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Oral motor, malocclusion &amp; speech</h2></div>
+  <p>Prolonged sucking habits plausibly affect primary-dentition occlusion — <strong>posterior crossbite most consistently</strong> — with risk rising with duration/frequency and often beyond 2–3 years for pacifier-type habits. But bottle-specific, threshold-specific evidence is indirect and confounded, mostly contrasting breastfeeding vs not and entangled with pacifier/thumb sucking. Speech/articulation delay from bottle use beyond 12–18 months specifically: <strong>weak</strong>.</p>
+
+  <div class="studies">
+    <article class="study">
+      <h4>Peres et al. 2015 — breastfeeding protection, not a bottle threshold</h4>
+      <div class="meta">Acta Paediatrica systematic review / meta-analysis · 48 studies, 41 in meta-analysis · n=27,023</div>
+      <span class="effect">Ever vs never breastfed OR 0.34 (0.24–0.48)</span><span class="effect">Exclusive vs not OR 0.54 (0.38–0.77)</span><span class="effect">Longer vs shorter OR 0.40 (0.29–0.54)</span>
+      <p>This is breastfeeding protection (or its correlates), <strong>not</strong> a bottle-duration threshold; pacifier use is a likely mediator/confounder — breastfed infants use pacifiers less.</p>
+      <p class="caveat"><a href="https://research-repository.griffith.edu.au/server/api/core/bitstreams/862ed0f9-5303-4989-9fb9-97abc3cf254c/content">Griffith repository (PDF)</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Cohort review 2015 — mixed, cut-offs all over the map</h4>
+      <div class="meta">Int J Environ Res Public Health · 10 cohort studies · no meta-analysis possible</div>
+      <p>3 studies found bottle feeding associated with overjet / posterior crossbite; cut-offs varied from 1 month to 3 years; only half controlled non-nutritive sucking. Reviewers “could not confirm a specific type of malocclusion… or an adequate time of breastfeeding.”</p>
+      <ul>
+        <li><strong>Viggiano 2004</strong> (Italy, n=1,099): bottle–posterior crossbite <span class="or">OR 2.54 (1.66–4.03)</span>; open bite <span class="or">OR 0.93 (0.65–1.33)</span>.</li>
+        <li><strong>Vázquez-Nava 2006</strong> (Mexico, n=1,160): malocclusion <span class="or">OR 1.37 (1.06–1.78)</span>; crossbite <span class="or">OR 1.95 (1.07–3.54)</span>; open bite <span class="or">OR 1.27 (0.98–1.64)</span>.</li>
+        <li><strong>Warren &amp; Bishara 2002</strong> (USA, n=372 at 4.5–5 y): no significant association with breastfeeding duration.</li>
+      </ul>
+      <p class="caveat"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4377956/">PMC4377956</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Scientific Reports 2017 meta-analysis — crossbite, very wide intervals</h4>
+      <div class="meta">31 observational studies</div>
+      <span class="effect warn">Never breastfed vs &gt;6 mo: crossbite OR 3.76 (2.01–7.03)</span><span class="effect warn">vs &gt;12 mo: OR 8.78 (1.67–46.1)</span><span class="effect">Class II, ≤6 vs &gt;6 mo OR 1.25 (1.01–1.55)</span>
+      <p class="caveat">The &gt;12-month interval (1.67–46.1) is too wide to locate any threshold. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5505989/">PMC5505989</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Self-resolution after the habit stops</h4>
+      <div class="meta">Systematic review, anterior open bite after stopping non-nutritive sucking · 5 studies · ages 4–12</div>
+      <p>Self-correction <strong>50–100%</strong> after cessation, versus much lower if the habit continued; <strong>very low certainty</strong>; the age after which correction is unlikely is unclear. Evidence is mostly pacifier/thumb, extrapolated to bottles. Posterior crossbite self-corrects less reliably than anterior open bite in clinical literature, but bottle-specific resolution data were not found.</p>
+      <p class="caveat"><a href="https://m.whateveryoneneedstoknow.com/ejo/article/45/3/235/7133982">European Journal of Orthodontics record</a></p>
+    </article>
+
+    <article class="study">
+      <h4>Barbosa et al. 2009 — speech: pacifier/finger signal stronger than bottle</h4>
+      <div class="meta">BMC Pediatrics, Patagonia · n=128 · 3–5 years · mean bottle use 24.4 months</div>
+      <p>Delayed bottle introduction (&gt;9 months) was protective for speech disorder; finger-sucking and pacifier ≥3 years carried larger associations. No dose threshold (12 vs 18 vs 24 months) is established.</p>
+      <span class="effect">Late bottle intro OR 0.32 (0.10–0.98)</span><span class="effect warn">Finger-sucking OR 2.99 (1.10–8.00)</span><span class="effect warn">Pacifier ≥3 y OR 3.42 (1.08–10.81)</span>
+      <p class="caveat">Small, cross-sectional, parent-reported exposures, multiple comparisons. AAP parent guidance nonetheless states children drinking from bottles well into the second year “may also have tooth alignment problems and even speech delays” — expert-opinion phrasing (“may”), not trial-based. <a href="https://pubmed.ncbi.nlm.nih.gov/19845936/">PubMed 19845936</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Methodological limits, counter-evidence &amp; intervention RCTs</h2></div>
+
+  <h3>Why the evidence base is fragile</h3>
+  <ul>
+    <li><strong>Design:</strong> virtually everything is observational — cross-sectional (NHANES III, Sutcliffe, Maguire), retrospective recall of weaning age years later (Bonuck 2004), clinic/referred samples (Parkin severe IDA; Italian ECC), or cohorts with parental-report exposure (ECLS-B). Recall bias and social-desirability bias affect bottle duration, night use, milk volume, and diet.</li>
+    <li><strong>Confounding by indication / reverse causation:</strong> children who keep bottles longer differ before weaning — lower SES/education, higher parental BMI, less breastfeeding, multiparity, Hispanic/Mexican-American and Southeast Asian cultural norms, sleep-settling difficulties, picky eating, developmental delay, food insecurity. Several independently cause ECC, IDA, and obesity. Adjustment sets rarely include fluoride/brushing, free-sugar frequency, total diet quality, activity, or parental feeding style.</li>
+    <li><strong>Exposure heterogeneity:</strong> “bottle use” lumps water vs juice vs 1 litre of cow’s milk, one bedtime bottle vs all-day carrying, 13 months vs 36 months. Positive studies often capture the extreme pattern; guidelines apply the conclusion to any bottle.</li>
+    <li><strong>Harms of over-rigid weaning</strong> are essentially unstudied here (distress, sleep disruption, reduced milk/calcium intake if cup refusal, substitution with juice/sippy cups). Safer 2001 and Bonuck 2014 both show substitution/compensation.</li>
+  </ul>
+
+  <h3>Cultural variation</h3>
+  <p>Prolonged bottle use is common in many populations: 36.8% of Mexican-American toddlers at 24–48 months (Brotanek); ~32% of Brazilian children 24–47 months in one study vs 4% of US 24-month-olds in another (<a href="https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2017.00229/pdf">Frontiers in Pediatrics 2017, PDF</a>); mean bottle use 24.4 months in the Patagonian sample. These populations do show higher ECC/IDA in some studies, so this is <strong>not</strong> evidence of harmlessness — but neither is there ecological evidence that populations weaning at ~24 months uniformly suffer the full outcome burden, because contents, diet, fluoride, and milk volume differ. No global comparative study isolating weaning age was found.</p>
+
+  <h3>What the randomised trials actually tested</h3>
+  <p>Every RCT tests <em>counselling to wean earlier</em>, not weaning age itself — and measures behaviour, not clinical endpoints.</p>
+  <table class="tbl">
+    <thead><tr><th>Trial</th><th>Design</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Kahn et al. 2007</td><td>Pilot RCT, n=48, WIC, mean age ~25 months</td><td>Counselling reduced bottles/day to <strong>0.09 vs 2.0</strong> at follow-up. <a href="https://www.researchgate.net/publication/6481498_Randomized_Controlled_Trial_of_Bottle_Weaning_Intervention_A_Pilot_Study">ResearchGate record</a></td></tr>
+      <tr><td>Bonuck et al. 2014</td><td>RCT, n=300, 12-month-olds, &gt;2 bottles/day</td><td>Bottle use and calories fell; <strong>overweight unchanged</strong> (OR 1.02, 0.5–2.0). Sippy-cup substitution rose.</td></tr>
+      <tr><td>Boonrusmee 2021</td><td>Thailand, n=102, 21–24 months; telephone motivational interviewing</td><td>Cessation at 8 weeks <strong>41.3% vs 17.4%</strong> (p=.022), per the 2021 integrative review table. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8656950/table/ijerph-18-12304-t001/">Review table</a></td></tr>
+      <tr><td>Integrative review 2021</td><td>27 studies of bottle/formula interventions for ECC/overweight</td><td><strong>16 mixed outcomes, 8 worsened post-intervention</strong>; improvements often not maintained; many at risk of bias. <a href="https://www.mdpi.com/1660-4601/18/23/12304">MDPI 1660-4601/18/23/12304</a></td></tr>
+    </tbody>
+  </table>
+  <div class="callout red">
+    <p><strong>No RCT has shown that earlier bottle cessation improves caries, ferritin, BMI, occlusion, or speech endpoints.</strong> Trials are small, short, and measure behaviour. That absence does not prove the advice wrong — the observational gradients and mechanisms are real — but it does mean the specific month cannot claim trial support.</p>
+  </div>
+</section>
+
+<section id="synthesis">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Practical synthesis the evidence supports</h2></div>
+  <div class="callout teal">
+    <ul style="margin:0">
+      <li>Introduce a cup around <strong>6 months</strong>.</li>
+      <li>End <strong>on-demand and in-bed</strong> bottle use and <strong>sweetened contents</strong> by ~12 months — this is where caries and calorie risk concentrate.</li>
+      <li>Cap cow’s milk at ~<strong>500 mL/day</strong> (max ~720–750 mL) after 12 months, <strong>regardless of container</strong> — a sippy cup of a litre is not safer than a bottle of a litre.</li>
+      <li>Complete bottle cessation somewhere in <strong>12–18 months</strong> as a precautionary, developmentally feasible target.</li>
+      <li>Treat <strong>beyond 24 months — especially nocturnal, high-volume, or sweetened</strong> — as the exposure with consistent harm signals.</li>
+    </ul>
+  </div>
+  <p>What the evidence does <em>not</em> support: presenting 12, 15, or 18 months as a biologically proven cliff, or attributing speech delay to a daytime bottle at 14 months. Both overstate what is known.</p>
+
+  <details>
+    <summary>Could not verify — open questions</summary>
+    <ul>
+      <li>Any RCT randomising weaning <em>age</em> (vs counselling) — none found; absence is based on the searches behind this review, not a formal systematic search.</li>
+      <li>A WHO position with a specific bottle-weaning month — none found in sources read.</li>
+      <li>Bottle-specific (vs pacifier/thumb) malocclusion self-resolution rates and speech dose–response.</li>
+      <li>Cup vs bottle at identical milk volume/contents for ferritin or caries — no direct study found.</li>
+      <li>Alevra 2026 full text / effect sizes by duration band (abstract-level extract only); Bably ITFPS-2 analytic n.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="sources">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Sources</h2></div>
+  <p class="small">All read 2026-12-27 from search-index extracts. Principal sources; study-level links appear inline above.</p>
+  <ul class="src">
+    <li>AAPD ECC policy — <a href="https://pre-prod.aapd.org/globalassets/media/policies_guidelines/p_eccclassifications.pdf">pre-prod.aapd.org/globalassets/media/policies_guidelines/p_eccclassifications.pdf</a></li>
+    <li>AAP 12-month supervision — <a href="https://www.aap.org/en/patient-care/newborn-infant-and-early-childhood-nutrition/newborn-and-infant-health-assessment-and-promotion/health-supervision-visit-12-months/">aap.org …/health-supervision-visit-12-months/</a></li>
+    <li>NHS Wales drinks/cups — <a href="https://111.wales.nhs.uk/livewell/pregnancy/Weaningdrinks/">111.wales.nhs.uk/livewell/pregnancy/Weaningdrinks/</a></li>
+    <li>CPS Caring for Kids — <a href="https://caringforkids.cps.ca/handouts/healthy-living/weaning_breastfeeding">caringforkids.cps.ca/handouts/healthy-living/weaning_breastfeeding</a></li>
+    <li>CMAJ iron deficiency — <a href="https://www.cmaj.ca/content/185/14/1237">cmaj.ca/content/185/14/1237</a></li>
+    <li>Avila 2015 — <a href="https://pubmed.ncbi.nlm.nih.gov/26579710/">pubmed.ncbi.nlm.nih.gov/26579710/</a> · Tham 2015 — <a href="https://pubmed.ncbi.nlm.nih.gov/26206663">pubmed.ncbi.nlm.nih.gov/26206663</a> · Kirthiga 2019 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7100045/">pmc.ncbi.nlm.nih.gov/articles/PMC7100045/</a></li>
+    <li>Brotanek 2005 — <a href="https://pubmed.ncbi.nlm.nih.gov/16275794/">pubmed.ncbi.nlm.nih.gov/16275794/</a> · Sutcliffe 2006 — <a href="https://pubmed.ncbi.nlm.nih.gov/17088513/">pubmed.ncbi.nlm.nih.gov/17088513/</a> · Parkin 2016 — <a href="https://pubmed.ncbi.nlm.nih.gov/26027426/">pubmed.ncbi.nlm.nih.gov/26027426/</a> · Ziegler 2011 — <a href="https://pubmed.ncbi.nlm.nih.gov/22043881/">pubmed.ncbi.nlm.nih.gov/22043881/</a></li>
+    <li>Gooze 2011 — <a href="https://www.jpeds.com/article/S0022-3476(11)00242-3/abstract">jpeds.com/article/S0022-3476(11)00242-3/abstract</a> · Bonuck 2004 — <a href="https://pubmed.ncbi.nlm.nih.gov/15248006/">pubmed.ncbi.nlm.nih.gov/15248006/</a> · Bably 2021 — <a href="https://pubmed.ncbi.nlm.nih.gov/34551266/">pubmed.ncbi.nlm.nih.gov/34551266/</a> · Safer 2001 — <a href="https://pubmed.ncbi.nlm.nih.gov/11583046/">pubmed.ncbi.nlm.nih.gov/11583046/</a></li>
+    <li>Malocclusion review 2015 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4377956/">pmc.ncbi.nlm.nih.gov/articles/PMC4377956/</a> · Sci Rep 2017 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5505989/">pmc.ncbi.nlm.nih.gov/articles/PMC5505989/</a> · Barbosa 2009 — <a href="https://pubmed.ncbi.nlm.nih.gov/19845936/">pubmed.ncbi.nlm.nih.gov/19845936/</a></li>
+    <li>Interventions integrative review 2021 — <a href="https://www.mdpi.com/1660-4601/18/23/12304">mdpi.com/1660-4601/18/23/12304</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>Evidence review compiled 27 December 2026 from the sources above. Effect sizes are as reported in search-index extracts of the primary papers, guidelines, and systematic reviews; full texts were not re-verified live. For decisions about an individual child, a pediatrician or pediatric dentist who knows the child’s diet, fluoride exposure, growth, and development is the right check.</p>
+</footer>
+
+</div>
+</body>
+</html>
