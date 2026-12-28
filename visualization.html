@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bottle Weaning Age - Evidence &amp; Guideline Visualizer</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --surface-alt: #F3F0EA;
+    --border: #D6D3CD;
+    --border-strong: #A8A29E;
+    --ink: #1C1917;
+    --ink-2: #44403C;
+    --ink-muted: #57534E;
+    --teal: #0F665D;
+    --teal-bg: #E6F4F1;
+    --amber: #92400E;
+    --amber-bg: #FEF3C7;
+    --crimson: #9F1239;
+    --crimson-bg: #FFE4E6;
+    --slate: #334155;
+    --slate-bg: #F1F5F9;
+    --accent: #1D4ED8;
+    --focus: #0F665D;
+    --radius: 10px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.48;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 14px;
+    z-index: 1000;
+    font-weight: 600;
+  }
+  .skip-link:focus { left: 8px; top: 8px; }
+
+  button:focus-visible, a:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* ================= RESPONSIVE VIEW ================= */
+  .resp-app { display: block; }
+  .charm-app { display: none; }
+
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 16px 16px;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+    line-height: 1.2;
+    margin: 0 0 8px;
+    letter-spacing: -0.015em;
+  }
+  .subtitle {
+    color: var(--ink-2);
+    font-size: 0.96rem;
+    margin: 0 0 14px;
+    max-width: 78ch;
+  }
+  .banner-note {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--teal);
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.87rem;
+    color: var(--ink-2);
+  }
+  .banner-note strong { color: var(--ink); }
+
+  .jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .jump-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 6px 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .jump-nav a:hover { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); }
+
+  main { padding: 18px 16px 48px; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-bottom: 22px;
+  }
+  .panel h2 {
+    font-size: clamp(1.18rem, 2.3vw, 1.45rem);
+    margin: 0 0 6px;
+    line-height: 1.25;
+  }
+  .panel-lead {
+    color: var(--ink-2);
+    font-size: 0.92rem;
+    margin: 0 0 14px;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .b-high { background: var(--crimson-bg); color: var(--crimson); border-color: #FDA4AF; }
+  .b-mod  { background: var(--amber-bg); color: var(--amber); border-color: #FCD34D; }
+  .b-low  { background: var(--slate-bg); color: var(--slate); border-color: #CBD5E1; }
+  .b-firm { background: var(--teal-bg); color: var(--teal); border-color: #99F6E4; }
+
+  /* Outcome Cards Grid */
+  .outcome-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 700px) {
+    .outcome-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 980px) {
+    .outcome-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .o-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .o-card h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.25;
+  }
+  .o-grades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .o-grade-box {
+    flex: 1 1 110px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .o-grade-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .o-meta {
+    font-size: 0.83rem;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .o-meta strong { color: var(--ink); }
+
+  /* Forest Plot Filter & Container */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .pill-btn {
+    min-height: 38px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill-btn[aria-pressed="true"] {
+    background: var(--teal);
+    color: #FFFFFF;
+    border-color: var(--teal);
+  }
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--ink-2);
+    background: var(--surface-alt);
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .svg-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 8px;
+  }
+  .svg-scroll svg { display: block; min-width: 620px; width: 100%; height: auto; }
+
+  /* Dose Modifiers Section */
+  .mod-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 760px) {
+    .mod-controls { grid-template-columns: repeat(3, 1fr); }
+  }
+  .ctrl-group {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .ctrl-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin: 0 0 8px;
+  }
+  .btn-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mod-result {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    background: var(--surface);
+    margin-bottom: 16px;
+  }
+  .mod-result.tier-high { border-color: var(--crimson); background: #FFF8F9; }
+  .mod-result.tier-mod  { border-color: var(--amber); background: #FFFDF5; }
+  .mod-result.tier-low  { border-color: var(--teal); background: #F5FCFA; }
+  .mod-res-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mod-res-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .mod-res-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .mod-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 10px;
+    font-size: 0.85rem;
+  }
+  .mod-box h4 { margin: 0 0 4px; font-size: 0.88rem; }
+
+  /* Matrix Table */
+  .table-wrap { width: 100%; overflow-x: auto; margin-top: 10px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background: var(--surface);
+  }
+  caption {
+    text-align: left;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 6px 0;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--surface-alt); font-weight: 700; color: var(--ink); }
+  .cell-high { background: var(--crimson-bg); color: var(--crimson); font-weight: 600; }
+  .cell-mod  { background: var(--amber-bg); color: var(--amber); font-weight: 600; }
+  .cell-low  { background: var(--teal-bg); color: var(--teal); font-weight: 600; }
+  .cell-unk  { background: var(--slate-bg); color: var(--slate); }
+
+  /* Timeline */
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 20px;
+    border-left: 3px solid var(--border-strong);
+    display: grid;
+    gap: 12px;
+  }
+  .tl-item {
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 14px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px var(--teal);
+  }
+  .tl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .tl-year {
+    font-family: var(--mono);
+    font-weight: 800;
+    color: var(--teal);
+    font-size: 0.95rem;
+  }
+  .tl-body-tag {
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .tl-desc { margin: 0; font-size: 0.87rem; color: var(--ink-2); }
+
+  /* Guidelines SVG */
+  .g-svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 8px;
+    margin-bottom: 12px;
+  }
+  .g-svg-wrap svg { display: block; min-width: 580px; width: 100%; height: auto; }
+
+  details {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    padding: 8px 12px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--teal);
+    padding: 4px 0;
+  }
+
+  .caveat-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (min-width: 700px) {
+    .caveat-strip { grid-template-columns: repeat(3, 1fr); }
+  }
+  .caveat-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    color: var(--ink-2);
+  }
+  .caveat-card strong { color: var(--ink); display: block; margin-bottom: 3px; }
+
+  footer.site-footer {
+    border-top: 1px solid var(--border);
+    padding: 16px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    background: var(--surface);
+  }
+
+  /* ================= CHARM 480x480 NO-SCROLL TOUCH VARIANT ================= */
+  html.charm-mode,
+  html.charm-mode body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #1C1917;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html.charm-mode .resp-app { display: none; }
+  html.charm-mode .charm-app {
+    display: flex;
+    flex-direction: column;
+    width: 480px;
+    height: 480px;
+    max-width: 480px;
+    max-height: 480px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    position: relative;
+    border: 1px solid var(--border);
+  }
+
+  .c-header {
+    flex: 0 0 38px;
+    height: 38px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .c-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .c-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--teal-bg);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .c-stage {
+    flex: 0 0 390px;
+    height: 390px;
+    padding: 8px 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .c-pane {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    overflow: hidden;
+  }
+  .c-pane.active { display: flex; }
+
+  .c-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .c-btn {
+    min-height: 44px;
+    height: 44px;
+    padding: 2px 4px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .c-btn[aria-pressed="true"] {
+    background: var(--teal);
+    color: #FFFFFF;
+    border-color: var(--teal);
+  }
+
+  .c-row-btns {
+    display: grid;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .c-row-4 { grid-template-columns: repeat(4, 1fr); }
+  .c-row-3 { grid-template-columns: repeat(3, 1fr); }
+  .c-row-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .c-card {
+    flex: 1 1 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .c-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .c-card-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .c-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .c-mini-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .c-svg-box {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    padding: 3px 4px;
+  }
+  .c-svg-box svg { display: block; width: 100%; height: auto; }
+  .c-copy {
+    font-size: 11.5px;
+    line-height: 1.32;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .c-copy strong { color: var(--ink); }
+  .c-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: var(--ink-2);
+  }
+  .c-list li {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 7px;
+  }
+  .c-list strong { color: var(--ink); }
+
+  .c-nav {
+    flex: 0 0 52px;
+    height: 52px;
+    background: var(--surface);
+    border-top: 1px solid var(--border-strong);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .c-tab {
+    height: 52px;
+    border: 0;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 4px;
+  }
+  .c-tab:last-child { border-right: 0; }
+  .c-tab[aria-selected="true"] {
+    background: var(--teal);
+    color: #FFFFFF;
+  }
+  .c-tab-sub {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+
+  /* CSS fallback for exact 480x480 square touch displays if JS is delayed */
+  @media (min-width: 440px) and (max-width: 520px) and (min-height: 440px) and (max-height: 520px) and (pointer: coarse) {
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1C1917;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .resp-app { display: none; }
+    .charm-app {
+      display: flex;
+      flex-direction: column;
+      width: 480px;
+      height: 480px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ==================== RESPONSIVE MOBILE-FIRST APP ==================== -->
+<div class="resp-app" id="resp-app">
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Evidence Synthesis Visualization</p>
+      <h1>Bottle Weaning Age: Evidence, Uncertainty &amp; Guidelines</h1>
+      <p class="subtitle">Visualizing what primary studies and major pediatric bodies actually support across 6 outcomes, 48 years of guidance (1978 to today), and key dose modifiers (contents, timing, milk volume).</p>
+      <div class="banner-note">
+        <strong>Core epistemic boundary:</strong> Association strength is not causal confidence. No RCT isolates weaning age (12 vs 15 vs 18 vs 24 months), and no guideline cites one. Charts below plot discrete study estimates with confidence intervals and nulls rather than an unsupported smooth dose curve.
+      </div>
+      <nav class="jump-nav" aria-label="Section navigation">
+        <a href="#sec-outcomes">1. Risk &amp; Evidence by Outcome</a>
+        <a href="#sec-modifiers">2. Dose Modifiers</a>
+        <a href="#sec-timeline">3. Guideline Timeline (1978-Today)</a>
+        <a href="#sec-guidelines">4. Guideline Positions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <!-- SECTION 1: OUTCOMES & FOREST PLOT -->
+    <section class="panel" id="sec-outcomes" aria-labelledby="h-outcomes">
+      <h2 id="h-outcomes">1. Risk &amp; Evidence by Outcome: Association vs Causal Confidence</h2>
+      <p class="panel-lead">Comparing observational association strength against causal confidence for each outcome, followed by discrete study estimates (log scale) showing confidence intervals, unadjusted vs adjusted designs, null findings, and RCTs.</p>
+
+      <div class="outcome-grid" id="resp-outcome-cards"></div>
+
+      <h3 style="margin: 14px 0 6px; font-size: 1.02rem;">Selected Study Estimates &amp; Uncertainty (Discrete Log-Scale Forest Plot)</h3>
+      <p class="panel-lead" style="margin-bottom: 10px;">Filter by domain. Dashed vertical line = 1.0 (no association). Wide intervals and estimates crossing 1.0 are shown explicitly; no continuous age curve is interpolated.</p>
+
+      <div class="filter-row" id="resp-forest-filters" role="group" aria-label="Filter study estimates by outcome"></div>
+
+      <div class="legend-bar" aria-label="Plot symbol legend">
+        <span class="legend-item"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#9F1239"/></svg> Adjusted observational (CI excludes 1.0)</span>
+        <span class="legend-item"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#FFFFFF" stroke="#92400E" stroke-width="2"/></svg> Unadjusted / crude</span>
+        <span class="legend-item"><svg width="12" height="12" aria-hidden="true"><polygon points="6,1 11,6 6,11 1,6" fill="#0F665D"/></svg> RCT estimate</span>
+        <span class="legend-item"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#334155"/></svg> Null / CI crosses 1.0</span>
+      </div>
+
+      <div class="svg-scroll" id="resp-forest-container" aria-live="polite"></div>
+
+      <details>
+        <summary>Accessible data table: all plotted study estimates, CIs, designs &amp; caveats</summary>
+        <div class="table-wrap" id="resp-forest-table-wrap"></div>
+      </details>
+    </section>
+
+    <!-- SECTION 2: DOSE MODIFIERS -->
+    <section class="panel" id="sec-modifiers" aria-labelledby="h-modifiers">
+      <h2 id="h-modifiers">2. Dose Modifiers: Contents x Timing x Milk Volume</h2>
+      <p class="panel-lead">Contents, timing, and daily cow's milk volume dominate clinical risk more than calendar month alone. Select a combination below to inspect how evidence shifts across outcomes, or read the full Contents x Timing matrix.</p>
+
+      <div class="mod-controls">
+        <div class="ctrl-group">
+          <p class="ctrl-title" id="lbl-contents">Bottle Contents</p>
+          <div class="btn-stack" id="resp-mod-contents" role="group" aria-labelledby="lbl-contents"></div>
+        </div>
+        <div class="ctrl-group">
+          <p class="ctrl-title" id="lbl-timing">Timing &amp; Pattern</p>
+          <div class="btn-stack" id="resp-mod-timing" role="group" aria-labelledby="lbl-timing"></div>
+        </div>
+        <div class="ctrl-group">
+          <p class="ctrl-title" id="lbl-volume">Daily Cow's Milk Volume (&gt;12 mo)</p>
+          <div class="btn-stack" id="resp-mod-volume" role="group" aria-labelledby="lbl-volume"></div>
+        </div>
+      </div>
+
+      <div class="mod-result" id="resp-mod-result" aria-live="polite"></div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Contents x Timing Evidence Matrix (qualitative synthesis anchored to reviewed studies)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Contents</th>
+              <th scope="col">Daytime with Meals</th>
+              <th scope="col">On-Demand / Frequent Grazing</th>
+              <th scope="col">In-Bed / Nocturnal (Sleep)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Plain water</th>
+              <td class="cell-low">No cariogenic substrate; no liquid calories; does not displace iron foods.</td>
+              <td class="cell-low">No cariogenic substrate; cup still preferred for cup-skill transition (~6-24 mo).</td>
+              <td class="cell-low">No cariogenic substrate; avoids sleep-pooling sugar/lactose risk.</td>
+            </tr>
+            <tr>
+              <th scope="row">Cow's milk (after 12 mo)</th>
+              <td class="cell-unk">Limited direct daytime-only ECC evidence (12-18 mo). Iron risk driven by volume (&gt;500-750 mL/day; Gunaseelan &gt;500 mL ID aOR 1.61 [1.17-2.21]).</td>
+              <td class="cell-mod">Enables high volume (&gt;500 mL/day; ~3.6% lower ferritin per 250 mL cup, Maguire 2013) and frequent exposure (&gt;3 bottles/day at 12 mo, Feldens 2018 RR ~1.4 p=.07).</td>
+              <td class="cell-high">Low nocturnal saliva + lactose pooling. Higher ECC (Cheng 2025 36-mo dmfs ratio 1.88 [1.22-2.91]; Generation R ~age 3 aOR 1.52 [1.20-1.93]), severe IDA (Parkin OR 6.5 [4.4-9.5]), obesity (Gooze unadj bedtime OR 1.55 [1.21-1.98]).</td>
+            </tr>
+            <tr>
+              <th scope="row">Iron-fortified formula</th>
+              <td class="cell-low">Not equivalent to cow's milk for iron: protective vs ID (Gunaseelan aOR 0.10 [0.04-0.30]; WHO 2023 animal milk vs formula ID RR 2.33). Routine toddler formula not recommended (AAP 2026).</td>
+              <td class="cell-mod">Formulas with non-milk sugars appear more cariogenic than lactose-only (2016 human review, inconclusive); liquid calories remain relevant.</td>
+              <td class="cell-high">Nocturnal pooling increases ECC risk (Cheng 2025 mostly cow milk/formula, 36-mo dmfs ratio 1.88 [1.22-2.91]); sleep bottles linked to overweight (Cheng 2025 24-mo aOR 1.90 [1.06-3.38]).</td>
+            </tr>
+            <tr>
+              <th scope="row">Juice / sweetened drinks</th>
+              <td class="cell-high">Free sugars strongly drive ECC (Feldens 2010 non-milk liquids in bottle at 12 mo -&gt; severe ECC age 4, RR 1.41 [1.08-1.86]; Tanaka 2013 sweetened liquids associated). Avoid at any age.</td>
+              <td class="cell-high">Repeated acid/sugar attacks + excess liquid calories. Avoid in bottles and sippy cups at any age.</td>
+              <td class="cell-high">Highest-risk pattern: free sugars pooling against teeth during low nocturnal saliva. Avoid at any age.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caveat-strip">
+        <div class="caveat-card">
+          <strong>Fluoride &amp; Brushing Modifier</strong>
+          Caregiver oral-health education reduced ECC (Moynihan 2019 OR 0.39 [0.19-0.80], moderate certainty). Brushing and fluoride are major confounders rarely fully controlled in observational bottle studies.
+        </div>
+        <div class="caveat-card">
+          <strong>Sippy Substitution &amp; Pacifiers</strong>
+          Valved sippy cups carried all day can replicate high volume and grazing (Bonuck 2014 saw sippy use rise; AAP warns sippy may not reduce risks). Pacifier/thumb habits (&gt;2-3 y) show stronger occlusion and speech signals (Barbosa pacifier &gt;=3 y OR 3.42) than bottle duration.
+        </div>
+        <div class="caveat-card">
+          <strong>Medical &amp; Developmental Exceptions</strong>
+          Dysphagia, developmental delay, poor growth, or specialized formula needs require individualized plans. Do not compromise safe feeding or nutrition for an arbitrary month deadline.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GUIDELINE TIMELINE -->
+    <section class="panel" id="sec-timeline" aria-labelledby="h-timeline">
+      <h2 id="h-timeline">3. Guideline Timeline (1978 to Today)</h2>
+      <p class="panel-lead">Bottle-weaning targets originated in pediatric dentistry, not nutrition trials. Target months shifted across 12, 12-14, 12-15, and 12-18 months via consensus and circular citations rather than a measured weaning-age cliff.</p>
+
+      <div class="g-svg-wrap" id="resp-timeline-svg"></div>
+
+      <ol class="timeline-list" id="resp-timeline-list"></ol>
+    </section>
+
+    <!-- SECTION 4: GUIDELINE POSITIONS -->
+    <section class="panel" id="sec-guidelines" aria-labelledby="h-guidelines">
+      <h2 id="h-guidelines">4. Current Guideline Positions by Body</h2>
+      <p class="panel-lead">Comparing stated cup-introduction, bottle-cessation, and open-cup targets across major organizations. No reviewed guideline sets 24 months as a bottle cutoff; WHO sets no equivalent 12-18 month cutoff.</p>
+
+      <div class="g-svg-wrap" id="resp-guidelines-svg"></div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Current Guideline Positions &amp; Evidence Basis (all figures verbatim from evidence review)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Body</th>
+              <th scope="col">Bottle Target</th>
+              <th scope="col">Cup / Milk Details</th>
+              <th scope="col">Stated Rationale &amp; Basis</th>
+            </tr>
+          </thead>
+          <tbody id="resp-guidelines-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      All numbers, intervals, and attributions come strictly from the crawled evidence review (Dec 2026). Several 2025-2026 references (Alevra 2026, Southern Italy 2026, SickKids 2026, AAP iron 2026, CHALO! 2026, Cheng 2025) are flagged in the review as abstract-level or pending full-text verification. No continuous dose-response curve is depicted.
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== CHARM 480x480 NO-SCROLL TOUCH APP ==================== -->
+<div class="charm-app" id="charm-app" aria-label="Compact touch evidence viewer">
+  <header class="c-header">
+    <h1 class="c-title">Bottle Weaning Evidence</h1>
+    <span class="c-tag" id="c-header-tag">No 12-18m cliff</span>
+  </header>
+
+  <main class="c-stage">
+    <!-- CHARM PANE 1: OUTCOMES -->
+    <section class="c-pane active" id="c-pane-outcomes" role="tabpanel" aria-labelledby="c-tab-outcomes">
+      <div class="c-grid-3" id="c-outcome-btns" role="group" aria-label="Select outcome"></div>
+      <div class="c-card" id="c-outcome-detail" aria-live="polite"></div>
+    </section>
+
+    <!-- CHARM PANE 2: MODIFIERS -->
+    <section class="c-pane" id="c-pane-modifiers" role="tabpanel" aria-labelledby="c-tab-modifiers">
+      <div class="c-row-btns c-row-4" id="c-mod-contents" role="group" aria-label="Bottle contents"></div>
+      <div class="c-row-btns c-row-3" id="c-mod-timing" role="group" aria-label="Timing pattern"></div>
+      <div class="c-row-btns c-row-2" id="c-mod-volume" role="group" aria-label="Cow milk volume"></div>
+      <div class="c-card" id="c-mod-detail" aria-live="polite"></div>
+    </section>
+
+    <!-- CHARM PANE 3: TIMELINE -->
+    <section class="c-pane" id="c-pane-timeline" role="tabpanel" aria-labelledby="c-tab-timeline">
+      <div class="c-grid-3" id="c-tl-btns" role="group" aria-label="Select historical era"></div>
+      <div class="c-svg-box" id="c-tl-svg"></div>
+      <div class="c-card" id="c-tl-detail" aria-live="polite"></div>
+    </section>
+
+    <!-- CHARM PANE 4: GUIDELINES -->
+    <section class="c-pane" id="c-pane-guidelines" role="tabpanel" aria-labelledby="c-tab-guidelines">
+      <div class="c-grid-3" id="c-g-btns" role="group" aria-label="Select guideline body"></div>
+      <div class="c-svg-box" id="c-g-svg"></div>
+      <div class="c-card" id="c-g-detail" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <nav class="c-nav" role="tablist" aria-label="Evidence views">
+    <button class="c-tab" id="c-tab-outcomes" role="tab" aria-selected="true" aria-controls="c-pane-outcomes" data-pane="outcomes">
+      <span>Outcomes</span><span class="c-tab-sub">6 domains</span>
+    </button>
+    <button class="c-tab" id="c-tab-modifiers" role="tab" aria-selected="false" aria-controls="c-pane-modifiers" data-pane="modifiers">
+      <span>Modifiers</span><span class="c-tab-sub">Dose x time</span>
+    </button>
+    <button class="c-tab" id="c-tab-timeline" role="tab" aria-selected="false" aria-controls="c-pane-timeline" data-pane="timeline">
+      <span>Timeline</span><span class="c-tab-sub">1978-2025</span>
+    </button>
+    <button class="c-tab" id="c-tab-guidelines" role="tab" aria-selected="false" aria-controls="c-pane-guidelines" data-pane="guidelines">
+      <span>Bodies</span><span class="c-tab-sub">6 agencies</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* =================== DATA MODEL (STRICTLY FROM FETCHED TEXT) =================== */
+  var OUTCOMES = [
+    {
+      id: "ecc-night",
+      short: "ECC Night",
+      title: "ECC: Nocturnal / Sweetened Bottle",
+      assoc: "Weak-moderate (with null studies)",
+      assocTone: "mod",
+      causal: "Moderate (free sugars); Low (night bottle/container alone)",
+      causalTone: "mod",
+      headline: "OR 1.52 (1.20-1.93) night bottle ~age 3 (Generation R, tooth count RR 1.02); RR 1.41 (1.08-1.86) non-milk liquids at 12 mo -> severe ECC age 4 (Feldens 2010).",
+      drivers: "Free sugars/lactose pooling, low nocturnal saliva, fluoride and brushing.",
+      threshold: "Gradient >12 mo, clearest >24 mo + nocturnal; no 12-vs-18 cliff."
+    },
+    {
+      id: "ecc-day",
+      short: "ECC Day",
+      title: "ECC: Daytime Milk Bottle (12-18 mo)",
+      assoc: "Limited daytime-only evidence",
+      assocTone: "low",
+      causal: "Low",
+      causalTone: "low",
+      headline: "Night-bottle pooled estimates (Kirthiga high-income OR 1.15 [0.44-3.04]; UMIC OR 0.62 [0.49-0.78], unadjusted) are not daytime milk estimates.",
+      drivers: "Contents, frequency, oral hygiene / fluoride.",
+      threshold: "No specific threshold; daytime-only rarely isolated."
+    },
+    {
+      id: "iron",
+      short: "Iron / IDA",
+      title: "Iron Deficiency / IDA",
+      assoc: "Moderate-strong, dose-response",
+      assocTone: "high",
+      causal: "Moderate (volume-mediated)",
+      causalTone: "mod",
+      headline: "OR 2.8 (1.3-6.0) at 24-48 mo (Brotanek); OR 6.0 (4.0-8.9) severe IDA (Parkin, volume unadjusted); OR 1.10 (0.76-1.61, NS) bottle >15 mo once milk volume adjusted (Gunaseelan).",
+      drivers: "Cow milk >500-750 mL/day displacing iron foods (~0.5 mg/L iron); calcium/casein inhibition; occult blood loss mainly <12 mo.",
+      threshold: "Volume-associated; conflicting adjusted bottle associations; no established age threshold."
+    },
+    {
+      id: "obesity",
+      short: "Obesity",
+      title: "Overweight / Obesity",
+      assoc: "Moderate consistency, small effect",
+      assocTone: "mod",
+      causal: "Low-moderate (RCTs null for weight)",
+      causalTone: "low",
+      headline: "aOR 1.33 (1.05-1.68) bottle at 24 mo -> obesity at 5.5 y (Gooze); +3% odds/month (Bonuck 2004). Bonuck 2014 RCT OR 1.02 (0.5-2.0); CHALO! 2026 velocity p=.60; Maguire 2010 no BMI diff.",
+      drivers: "Liquid calories, bedtime bottle, self-regulation; SES and parental BMI confounding.",
+      threshold: "Bottle at 24 mo studied; 12 vs 18 mo not isolated."
+    },
+    {
+      id: "malocclusion",
+      short: "Occlusion",
+      title: "Malocclusion",
+      assoc: "Moderate (breast vs not); weak-moderate bottle-specific",
+      assocTone: "mod",
+      causal: "Low (pacifier/thumb confounding)",
+      causalTone: "low",
+      headline: "Breastfed vs not OR 0.34 (0.24-0.48, Peres 2015); bottle crossbite OR 2.54 (1.66-4.03, Viggiano 2004). Chen 2015 >18 mo: crossbite OR 2.03 (0.73-5.66 NS), Class II canine OR 1.43 (1.03-2.00).",
+      drivers: "Sucking mechanics/duration, non-nutritive habits; posterior crossbite > open bite/overjet.",
+      threshold: "No bottle threshold; habits >2-3 y most implicated. Open bite often self-corrects (50-100%, very low certainty; 70.1% Gois 2012), crossbite usually persists (87.8% Gois 2012)."
+    },
+    {
+      id: "speech",
+      short: "Speech",
+      title: "Speech / Articulation Delay",
+      assoc: "None found for duration (Barbosa 2009)",
+      assocTone: "low",
+      causal: "Very low",
+      causalTone: "low",
+      headline: "Barbosa 2009 (n=128): bottle 18-36 vs <18 mo OR 0.79 (0.26-2.4 NS), >36 mo OR 1.21 (0.41-3.6 NS); finger OR 2.99 (1.10-8.00), pacifier >=3 y OR 3.42 (1.08-10.81). Burr 2021 (4 studies): inconclusive.",
+      drivers: "Hypothesized oral-motor mechanism; confounding by pacifier/finger habits.",
+      threshold: "No threshold."
+    }
+  ];
+
+  var STUDIES = [
+    { domain: "ecc-night", label: "Generation R 2021 (n=4,146, night ~3y -> ECC 6y)", metric: "aOR", est: 1.52, lo: 1.20, hi: 1.93, type: "adj", note: "Tooth count RR 1.02 (0.84-1.24); brushing collected, supplementary models only; contents not recorded" },
+    { domain: "ecc-night", label: "Generation R 2021 (affected tooth count)", metric: "aRR", est: 1.02, lo: 0.84, hi: 1.24, type: "adj", note: "Null severity despite prevalence OR 1.52" },
+    { domain: "ecc-night", label: "Feldens 2010 / Moynihan (n=340, non-milk 12m -> S-ECC 4y)", metric: "RR", est: 1.41, lo: 1.08, hi: 1.86, type: "adj", note: "Single Brazilian cohort, not pooled" },
+    { domain: "ecc-night", label: "Cheng 2025 (n=718, non-water sleep 24m -> dmfs)", metric: "aCR", est: 1.48, lo: 1.00, hi: 2.20, type: "adj", note: "p=.051; any-caries PR 1.18 (0.96-1.45 NS)" },
+    { domain: "ecc-night", label: "Cheng 2025 (n=718, non-water sleep 36m -> dmfs)", metric: "aCR", est: 1.88, lo: 1.22, hi: 2.91, type: "adj", note: "p=.004; any-caries PR 1.22 (0.98-1.51 NS)" },
+    { domain: "ecc-night", label: "Ollila 1998 (n=166, night bottle 24+ mo)", metric: "RR", est: 2.60, lo: 1.10, hi: 6.40, type: "adj", note: "Pacifier 24+ mo RR 3.5 (1.5-8.2)" },
+    { domain: "ecc-night", label: "Olatosi 2014 (n=168 bottle users, nighttime ECC)", metric: "aOR", est: 4.50, lo: 1.82, hi: 11.11, type: "adj", note: "Duration p=.668 (NS; small older cells)" },
+    { domain: "ecc-night", label: "Moynihan 2019 (caregiver oral-health education)", metric: "OR", est: 0.39, lo: 0.19, hi: 0.80, type: "rct", note: "Moderate certainty protective modifier" },
+
+    { domain: "ecc-day", label: "Kirthiga 2019 (night bottle, high-income, 3 cohorts n=592)", metric: "OR", est: 1.15, lo: 0.44, hi: 3.04, type: "crude", note: "Unadjusted, I2=87%; not a daytime estimate" },
+    { domain: "ecc-day", label: "Kirthiga 2019 (night bottle, UMIC, 2 cohorts n=564)", metric: "OR", est: 0.62, lo: 0.49, hi: 0.78, type: "crude", note: "Unadjusted, I2=48%; opposite direction by income" },
+    { domain: "ecc-day", label: "Kirthiga 2019 (other liquids, 2 cohorts n=421)", metric: "OR", est: 1.27, lo: 0.83, hi: 1.94, type: "crude", note: "Unadjusted, imprecise (NS)" },
+
+    { domain: "iron", label: "Brotanek 2005 (NHANES III n=2,121, 13-23 vs <=12 mo)", metric: "aOR", est: 2.10, lo: 1.00, hi: 4.40, type: "adj", note: "Milk volume/diet NOT adjusted" },
+    { domain: "iron", label: "Brotanek 2005 (NHANES III n=2,121, 24-48 vs <=12 mo)", metric: "aOR", est: 2.80, lo: 1.30, hi: 6.00, type: "adj", note: "ID 3.8% -> 11.5% -> 12.4%; volume unadjusted" },
+    { domain: "iron", label: "Parkin 2016 (severe IDA n=168 vs 597, daytime bottle)", metric: "OR", est: 6.00, lo: 4.00, hi: 8.90, type: "unlabeled", note: "Adjustment status unlabeled in abstract; selected severe cases" },
+    { domain: "iron", label: "Parkin 2016 (severe IDA n=168 vs 597, bottle in bed)", metric: "OR", est: 6.50, lo: 4.40, hi: 9.50, type: "unlabeled", note: "Adjustment status unlabeled; median cow milk 1,065 vs 500 mL/day" },
+    { domain: "iron", label: "Gunaseelan 2020 (n=1,851, milk >500 mL/day -> ID)", metric: "aOR", est: 1.61, lo: 1.17, hi: 2.21, type: "adj", note: "Volume remains significant when bottle adjusted" },
+    { domain: "iron", label: "Gunaseelan 2020 (n=1,851, bottle >15 mo -> ID)", metric: "aOR", est: 1.10, lo: 0.76, hi: 1.61, type: "adj", note: "p=.61 NS once milk volume included; IDA OR 1.55 (0.78-3.08)" },
+    { domain: "iron", label: "Gunaseelan 2020 (n=1,851, formula use -> ID)", metric: "aOR", est: 0.10, lo: 0.04, hi: 0.30, type: "adj", note: "Iron-fortified formula not equivalent to cow milk" },
+    { domain: "iron", label: "Abdullah 2015 (n=2,276, current bottle -> non-anemic ID)", metric: "aOR", est: 0.70, lo: 0.42, hi: 1.17, type: "adj", note: "p=.17 NS; milk OR 1.13 (1.01-1.26) per cup/day" },
+    { domain: "iron", label: "Maguire 2010 RCT (n=201 at 24 mo, ferritin <10)", metric: "RR", est: 0.75, lo: 0.34, hi: 1.64, type: "rct", note: "10/102 vs 13/99 (p=.42); wide CI, not equivalence" },
+
+    { domain: "obesity", label: "Gooze 2011 (ECLS-B n=6,750, bottle 24m -> obesity 5.5y)", metric: "aOR", est: 1.33, lo: 1.05, hi: 1.68, type: "adj", note: "Obesity 22.9% vs 16.1%; unadj OR 1.55 (1.27-1.90)" },
+    { domain: "obesity", label: "Gooze 2011 (unadjusted daytime-only bottle at 24m)", metric: "OR", est: 1.40, lo: 0.88, hi: 2.20, type: "crude", note: "NS; bedtime-only 1.55 (1.21-1.98), both 1.62 (1.16-2.28)" },
+    { domain: "obesity", label: "Cheng 2025 (HSHK n=729, sleep bottle 24m -> OW 3-4y)", metric: "aOR", est: 1.90, lo: 1.06, hi: 3.38, type: "adj", note: "36-mo NS; continuous BMI z NS; no maternal BMI" },
+    { domain: "obesity", label: "Ha 2023 (Korea n=224,075, sleep feeding 9-12m -> obesity)", metric: "HR", est: 1.11, lo: 1.06, hi: 1.16, type: "adj", note: "Any method at 9-12m; overweight HR 1.06 (1.03-1.09)" },
+    { domain: "obesity", label: "Bonuck 2014 RCT (n=300 WIC, overweight at 24m)", metric: "OR", est: 1.02, lo: 0.50, hi: 2.00, type: "rct", note: "~45% follow-up; bottle OR 0.23; sippy use rose" },
+
+    { domain: "malocclusion", label: "Peres 2015 (41 meta n=27,023, ever vs never breastfed)", metric: "OR", est: 0.34, lo: 0.24, hi: 0.48, type: "adj", note: "Breastfeeding-vs-not, not bottle threshold; pacifier confounder" },
+    { domain: "malocclusion", label: "Viggiano 2004 (Italy n=1,099, bottle -> post. crossbite)", metric: "OR", est: 2.54, lo: 1.66, hi: 4.03, type: "adj", note: "Open bite OR 0.93 (0.65-1.33 NS)" },
+    { domain: "malocclusion", label: "Chen 2015 (China n=734, bottle >18m -> Class II canine)", metric: "OR", est: 1.43, lo: 1.03, hi: 2.00, type: "adj", note: "Nonmesial terminal plane OR 1.45 (1.06-2.00)" },
+    { domain: "malocclusion", label: "Chen 2015 (China n=734, bottle >18m -> post. crossbite)", metric: "OR", est: 2.03, lo: 0.73, hi: 5.66, type: "adj", note: "NS; open bite OR 0.61 (0.12-3.18 NS)" },
+
+    { domain: "speech", label: "Barbosa 2009 (n=128, bottle 18-36 vs <18 mo)", metric: "OR", est: 0.79, lo: 0.26, hi: 2.40, type: "adj", note: "NS; no duration threshold" },
+    { domain: "speech", label: "Barbosa 2009 (n=128, bottle >36 vs <18 mo)", metric: "OR", est: 1.21, lo: 0.41, hi: 3.60, type: "adj", note: "NS; late intro >9 mo protective OR 0.32 (0.10-0.98)" },
+    { domain: "speech", label: "Barbosa 2009 (n=128, finger sucking)", metric: "OR", est: 2.99, lo: 1.10, hi: 8.00, type: "adj", note: "Non-nutritive sucking signal stronger than bottle" },
+    { domain: "speech", label: "Barbosa 2009 (n=128, pacifier >=3 y)", metric: "OR", est: 3.42, lo: 1.08, hi: 10.81, type: "adj", note: "Small cross-sectional parent-report study" }
+  ];
+
+  var TIMELINE = [
+    {
+      id: "1978",
+      short: "1978",
+      year: "1978",
+      bodies: "American Academy of Pedodontics (now AAPD) & AAP",
+      months: "Soon after 1st birthday (~12 mo)",
+      basis: "Joint statement ('Juice in Ready-to-Use Bottles and Nursing Bottle Caries'); original not located, AAPD later description.",
+      detail: "Originates bottle-weaning cutoff in pediatric dentistry to avoid nursing-bottle caries, not in nutrition or weaning-age trials."
+    },
+    {
+      id: "1985-91",
+      short: "1985-91",
+      year: "1985-1991",
+      bodies: "AAP (1985) & Koranyi survey (1991)",
+      months: "Start ~9 mo; finish ~12 mo (MDs advised mean 16.8 mo)",
+      basis: "AAP Guidelines for Health Supervision (1985) documented in Koranyi 1991 survey of 127 pediatricians.",
+      detail: "Koranyi 1991 measured pediatrician advice (mean finish 16.8 months), not clinical outcomes."
+    },
+    {
+      id: "1993-08",
+      short: "1993-08",
+      year: "1993-2008",
+      bodies: "AAPD revisions (1993, 1996, 2001, 2003, 2007, 2008)",
+      months: "12-14 months (2007/2008)",
+      basis: "2008 explicitly recognized multifactorial caries and expert consensus where evidence was inadequate.",
+      detail: "Shifting month boundaries reflect committee consensus rather than a newly measured biological threshold."
+    },
+    {
+      id: "2011-16",
+      short: "2011-16",
+      year: "2011-2016",
+      bodies: "IOM (2011), Joint Canadian (2014), AAPD (2016)",
+      months: "12-18 months (cup ~12 mo, complete by 18 mo)",
+      basis: "IOM 2011 cited AAP 2009 parenting book (Shelov), not a trial; Canada 2014 cited IOM & AAP.",
+      detail: "Demonstrates circular citation chains across major guidance documents."
+    },
+    {
+      id: "2020",
+      short: "2020",
+      year: "2020",
+      bodies: "National Academies (NASEM)",
+      months: "Guidance map of 12-18 mo targets",
+      basis: "Systematic guidance map.",
+      detail: "Identified narrative-review evidence behind AAPD's 12-18 month recommendation, not a cessation-age clinical trial."
+    },
+    {
+      id: "2022-25",
+      short: "2022-25",
+      year: "2022-2025",
+      bodies: "AAP (2022), WHO (2023), AAPD (2025)",
+      months: "12 mo (AAP oral health); sleep/on-demand focus >12 mo (AAPD); no WHO cutoff",
+      basis: "Observational associations + developmental cup skills (~6-12 mo) + precaution. WHO 2023 responsive feeding: low certainty.",
+      detail: "AAPD 2025 shifts focus to avoiding nocturnal/on-demand bottle and breast feeding beyond 12 months (not ending all breastfeeding)."
+    }
+  ];
+
+  var GUIDELINES = [
+    {
+      id: "aap",
+      short: "AAP",
+      name: "AAP (United States)",
+      bottleText: "12 mo (oral health / health supervision); 12-18 mo (parent guidance)",
+      cupMilk: "Cup from ~6 mo; open cup by ~2 y; milk <24 oz/day after 1 y (AAP 2026 iron guidance, full text not re-verified); sippy cup may not reduce risks.",
+      rationale: "Health supervision: weaning by 12 mo avoids iron deficiency, excessive weight gain, and tooth decay. Oral health (2022) stresses avoiding sleep & continual non-water exposure.",
+      cupStart: 6,
+      targetLo: 12,
+      targetHi: 18,
+      firmMark: 12,
+      openCup: 24,
+      hasCutoff: true
+    },
+    {
+      id: "aapd",
+      short: "AAPD",
+      name: "AAPD (US Pediatric Dentistry)",
+      bottleText: "2025: avoid nocturnal/on-demand bottle & breast feeding >12 mo (historical: 12-14 mo in 2007/08; 12-18 mo in 2016; Bably notes 12-15 mo)",
+      cupMilk: "Avoid frequent sugar exposure; no recommendation to end all breastfeeding.",
+      rationale: "2008 noted expert consensus where evidence inadequate; NASEM 2020 mapped 12-18 mo target to narrative-review evidence.",
+      cupStart: null,
+      targetLo: 12,
+      targetHi: 18,
+      firmMark: 12,
+      openCup: null,
+      hasCutoff: true
+    },
+    {
+      id: "nhs",
+      short: "NHS",
+      name: "NHS & England Dental Toolkit",
+      bottleText: "Discourage bottle feeding from 1 year (12 mo)",
+      cupMilk: "Introduce open or free-flow cup from ~6 months.",
+      rationale: "England dental toolkit rates discontinuing bottles from 1 year as 'good practice': clinical opinion without robust underpinning research.",
+      cupStart: 6,
+      targetLo: 12,
+      targetHi: 12,
+      firmMark: 12,
+      openCup: null,
+      hasCutoff: true
+    },
+    {
+      id: "canada",
+      short: "Canada",
+      name: "Canada (CPS & 2014 Joint Nutrition)",
+      bottleText: "12-15 mo (CPS dental & clinical guidance); by 18 mo (2014 joint nutrition)",
+      cupMilk: "Milk/juice/water from open cup; Caring for Kids caps milk at 16-24 oz (500-720 mL)/day; clinical guidance 500-750 mL/day.",
+      rationale: "Excess cow's milk may cause iron-deficiency anemia; 2014 joint nutrition cites IOM and AAP for 12-18 mo range.",
+      cupStart: 6,
+      targetLo: 12,
+      targetHi: 18,
+      firmMark: 15,
+      openCup: null,
+      hasCutoff: true
+    },
+    {
+      id: "espghan",
+      short: "ESPGHAN",
+      name: "ESPGHAN (Europe)",
+      bottleText: "Drink mainly from cup/training cup rather than bottle by 12 months",
+      cupMilk: "Cup / training cup transition by 12 months.",
+      rationale: "European pediatric gastroenterology/nutrition developmental feeding summary; no weaning-age trial cited.",
+      cupStart: 6,
+      targetLo: 12,
+      targetHi: 12,
+      firmMark: 12,
+      openCup: null,
+      hasCutoff: true
+    },
+    {
+      id: "who",
+      short: "WHO",
+      name: "WHO (Global)",
+      bottleText: "No equivalent 12-18 month cutoff found (2023 guideline sets no bottle-month cutoff)",
+      cupMilk: "Continued breastfeeding to 2 years or beyond; clean cups/bowls; avoid feeding bottles at any age because difficult to keep clean.",
+      rationale: "Hygiene and breastfeeding-protection rationale at any age, not a dental/iron age threshold. Bottle-feeding indicator covers 0-23 months because of survey age band.",
+      cupStart: 6,
+      targetLo: null,
+      targetHi: null,
+      firmMark: null,
+      openCup: null,
+      hasCutoff: false
+    }
+  ];
+
+  var MOD_OPTIONS = {
+    contents: [
+      { id: "water", label: "Water" },
+      { id: "milk", label: "Cow Milk" },
+      { id: "formula", label: "Formula" },
+      { id: "sweet", label: "Sweetened" }
+    ],
+    timing: [
+      { id: "meals", label: "Meals (day)" },
+      { id: "ondemand", label: "On-demand" },
+      { id: "bed", label: "In-bed / night" }
+    ],
+    volume: [
+      { id: "le500", label: "<=500 mL/d" },
+      { id: "gt500", label: ">500-750 mL/d" }
+    ]
+  };
+
+  /* =================== STATE =================== */
+  var state = {
+    respFilter: "all",
+    modContents: "milk",
+    modTiming: "bed",
+    modVolume: "gt500",
+    charmTab: "outcomes",
+    charmOutcome: "ecc-night",
+    charmTimeline: "1978",
+    charmGuideline: "aap"
+  };
+
+  /* =================== HELPERS =================== */
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function toneClass(tone) {
+    if (tone === "high") return "b-high";
+    if (tone === "mod") return "b-mod";
+    if (tone === "firm") return "b-firm";
+    return "b-low";
+  }
+
+  function logX(val, xMin, xMax, dMin, dMax) {
+    var clamped = Math.max(dMin, Math.min(dMax, val));
+    var t = (Math.log(clamped) - Math.log(dMin)) / (Math.log(dMax) - Math.log(dMin));
+    return xMin + t * (xMax - xMin);
+  }
+
+  /* =================== BUILD FOREST PLOT SVG =================== */
+  function buildForestSVG(rows, compact) {
+    var dMin = 0.1, dMax = 12.0;
+    var w = compact ? 436 : 760;
+    var labelW = compact ? 184 : 340;
+    var valW = compact ? 92 : 126;
+    var plotX1 = labelW + 8;
+    var plotX2 = w - valW - 8;
+    var rowH = compact ? 23 : 28;
+    var topPad = compact ? 18 : 26;
+    var botPad = compact ? 22 : 28;
+    var h = topPad + rows.length * rowH + botPad;
+    var ticks = compact ? [0.25, 0.5, 1, 2, 4, 10] : [0.1, 0.25, 0.5, 1, 2, 4, 10];
+    var xNull = logX(1.0, plotX1, plotX2, dMin, dMax);
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Discrete forest plot of study effect sizes and 95 percent confidence intervals on a logarithmic scale with null line at 1.0">');
+    parts.push('<title>Study Effect Estimates and Confidence Intervals (Log Scale)</title>');
+
+    // Header labels
+    parts.push('<text x="4" y="' + (topPad - 7) + '" font-size="' + (compact ? 9.5 : 11) + '" font-weight="700" fill="#44403C">Study / Context</text>');
+    parts.push('<text x="' + xNull.toFixed(1) + '" y="' + (topPad - 7) + '" text-anchor="middle" font-size="' + (compact ? 9.5 : 11) + '" font-weight="700" fill="#44403C">Null (1.0)</text>');
+    parts.push('<text x="' + (w - 4) + '" y="' + (topPad - 7) + '" text-anchor="end" font-size="' + (compact ? 9.5 : 11) + '" font-weight="700" fill="#44403C">Est (95% CI)</text>');
+
+    // Grid ticks
+    ticks.forEach(function(tk) {
+      var tx = logX(tk, plotX1, plotX2, dMin, dMax);
+      var isOne = tk === 1;
+      parts.push('<line x1="' + tx.toFixed(1) + '" y1="' + topPad + '" x2="' + tx.toFixed(1) + '" y2="' + (h - botPad) + '" stroke="' + (isOne ? '#334155' : '#E7E5E4') + '" stroke-width="' + (isOne ? 1.5 : 1) + '"' + (isOne ? ' stroke-dasharray="4 3"' : '') + '/>');
+      parts.push('<text x="' + tx.toFixed(1) + '" y="' + (h - 7) + '" text-anchor="middle" font-size="' + (compact ? 9 : 10.5) + '" fill="#57534E">' + tk + '</text>');
+    });
+
+    rows.forEach(function(r, i) {
+      var cy = topPad + i * rowH + rowH / 2;
+      if (i % 2 === 1) {
+        parts.push('<rect x="0" y="' + (topPad + i * rowH) + '" width="' + w + '" height="' + rowH + '" fill="#FAF8F5"/>');
+      }
+      var crossesNull = (r.lo <= 1.0 && r.hi >= 1.0);
+      var color = "#9F1239";
+      if (r.type === "rct") color = "#0F665D";
+      else if (crossesNull) color = "#334155";
+      else if (r.type === "crude") color = "#92400E";
+      else if (r.est < 1.0) color = "#0F665D";
+
+      var xLo = logX(r.lo, plotX1, plotX2, dMin, dMax);
+      var xHi = logX(r.hi, plotX1, plotX2, dMin, dMax);
+      var xEst = logX(r.est, plotX1, plotX2, dMin, dMax);
+
+      var shortLbl = compact && r.label.length > 33 ? r.label.slice(0, 32) + "..." : r.label;
+      parts.push('<text x="4" y="' + (cy + 3.5) + '" font-size="' + (compact ? 9.5 : 11) + '" fill="#1C1917">' + esc(shortLbl) + '</text>');
+
+      // CI line
+      parts.push('<line x1="' + xLo.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + xHi.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="' + color + '" stroke-width="2"' + (crossesNull ? ' stroke-dasharray="3 2"' : '') + '/>');
+      if (r.lo < dMin) {
+        parts.push('<polygon points="' + plotX1 + ',' + cy + ' ' + (plotX1 + 5) + ',' + (cy - 3.5) + ' ' + (plotX1 + 5) + ',' + (cy + 3.5) + '" fill="' + color + '"/>');
+      } else {
+        parts.push('<line x1="' + xLo.toFixed(1) + '" y1="' + (cy - 4) + '" x2="' + xLo.toFixed(1) + '" y2="' + (cy + 4) + '" stroke="' + color + '" stroke-width="1.5"/>');
+      }
+      parts.push('<line x1="' + xHi.toFixed(1) + '" y1="' + (cy - 4) + '" x2="' + xHi.toFixed(1) + '" y2="' + (cy + 4) + '" stroke="' + color + '" stroke-width="1.5"/>');
+
+      // Marker shape
+      if (r.type === "rct") {
+        var sz = compact ? 4.5 : 5.2;
+        parts.push('<polygon points="' + xEst.toFixed(1) + ',' + (cy - sz) + ' ' + (xEst + sz).toFixed(1) + ',' + cy + ' ' + xEst.toFixed(1) + ',' + (cy + sz) + ' ' + (xEst - sz).toFixed(1) + ',' + cy + '" fill="' + color + '"/>');
+      } else if (r.type === "crude") {
+        parts.push('<circle cx="' + xEst.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (compact ? 3.8 : 4.4) + '" fill="#FFFFFF" stroke="' + color + '" stroke-width="2"/>');
+      } else {
+        parts.push('<circle cx="' + xEst.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (compact ? 3.8 : 4.4) + '" fill="' + color + '"/>');
+      }
+
+      var valTxt = r.metric + " " + r.est.toFixed(2) + " (" + r.lo.toFixed(2) + "-" + r.hi.toFixed(2) + ")";
+      parts.push('<text x="' + (w - 4) + '" y="' + (cy + 3.5) + '" text-anchor="end" font-size="' + (compact ? 9 : 10.5) + '" font-family="ui-monospace, monospace" fill="' + (crossesNull ? '#334155' : '#1C1917') + '">' + esc(valTxt) + '</text>');
+    });
+
+    parts.push('</svg>');
+    return parts.join("");
+  }
+
+  /* =================== BUILD GUIDELINES SVG =================== */
+  function buildGuidelinesSVG(list, compact) {
+    var w = compact ? 448 : 740;
+    var leftW = compact ? 74 : 138;
+    var rightPad = compact ? 10 : 18;
+    var plotX1 = leftW;
+    var plotX2 = w - rightPad;
+    var rowH = compact ? 42 : 34;
+    var topPad = compact ? 20 : 26;
+    var botPad = 10;
+    var h = topPad + list.length * rowH + botPad;
+    var maxMo = 26;
+    function mx(m) { return plotX1 + (m / maxMo) * (plotX2 - plotX1); }
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Guideline target month ranges from 0 to 24 months across pediatric organizations">');
+    parts.push('<title>Guideline Bottle-Cessation Targets by Month (Consensus Ranges)</title>');
+
+    [0, 6, 12, 15, 18, 24].forEach(function(m) {
+      var x = mx(m);
+      parts.push('<line x1="' + x.toFixed(1) + '" y1="' + topPad + '" x2="' + x.toFixed(1) + '" y2="' + (h - botPad) + '" stroke="' + (m === 12 || m === 18 || m === 24 ? '#CBD5E1' : '#E7E5E4') + '" stroke-width="1" stroke-dasharray="3 3"/>');
+      parts.push('<text x="' + x.toFixed(1) + '" y="' + (topPad - 7) + '" text-anchor="middle" font-size="' + (compact ? 9.5 : 10.5) + '" font-weight="700" fill="#57534E">' + m + 'm</text>');
+    });
+
+    list.forEach(function(g, i) {
+      var cy = topPad + i * rowH + rowH / 2;
+      if (i % 2 === 1) {
+        parts.push('<rect x="0" y="' + (topPad + i * rowH) + '" width="' + w + '" height="' + rowH + '" fill="#FAF8F5"/>');
+      }
+      parts.push('<text x="4" y="' + (cy + 4) + '" font-size="' + (compact ? 11 : 12) + '" font-weight="700" fill="#1C1917">' + esc(compact ? g.short : g.name.split(" (")[0]) + '</text>');
+
+      if (g.hasCutoff) {
+        if (g.cupStart !== null) {
+          var xCup = mx(g.cupStart);
+          parts.push('<circle cx="' + xCup.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="#E6F4F1" stroke="#0F665D" stroke-width="2"/>');
+          parts.push('<text x="' + xCup.toFixed(1) + '" y="' + (cy - 8) + '" text-anchor="middle" font-size="8.5" fill="#0F665D">Cup ~6m</text>');
+        }
+        var xLo = mx(g.targetLo);
+        var xHi = mx(g.targetHi);
+        if (g.targetHi > g.targetLo) {
+          parts.push('<rect x="' + xLo.toFixed(1) + '" y="' + (cy - 7) + '" width="' + (xHi - xLo).toFixed(1) + '" height="14" rx="7" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>');
+          parts.push('<text x="' + ((xLo + xHi) / 2).toFixed(1) + '" y="' + (cy + 3.5) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">' + g.targetLo + '-' + g.targetHi + 'm</text>');
+        } else {
+          parts.push('<circle cx="' + xLo.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6" fill="#92400E"/>');
+          parts.push('<text x="' + (xLo + 10).toFixed(1) + '" y="' + (cy + 3.5) + '" font-size="9.5" font-weight="700" fill="#92400E">' + g.targetLo + 'm</text>');
+        }
+        if (g.openCup) {
+          var xOpen = mx(g.openCup);
+          parts.push('<rect x="' + (xOpen - 4).toFixed(1) + '" y="' + (cy - 4) + '" width="8" height="8" fill="#0F665D"/>');
+          parts.push('<text x="' + (xOpen - 2).toFixed(1) + '" y="' + (cy - 8) + '" text-anchor="end" font-size="8.5" fill="#0F665D">Open cup ~2y</text>');
+        }
+      } else {
+        var x0 = mx(0), x23 = mx(23);
+        parts.push('<rect x="' + x0.toFixed(1) + '" y="' + (cy - 7) + '" width="' + (x23 - x0).toFixed(1) + '" height="14" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-dasharray="4 3"/>');
+        parts.push('<text x="' + ((x0 + x23) / 2).toFixed(1) + '" y="' + (cy + 3.5) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">No month cutoff (0-23m survey band; hygiene rationale)</text>');
+      }
+    });
+
+    parts.push('</svg>');
+    return parts.join("");
+  }
+
+  /* =================== BUILD TIMELINE SVG =================== */
+  function buildTimelineSVG(activeId, compact) {
+    var w = compact ? 448 : 740;
+    var h = compact ? 44 : 68;
+    var padX = compact ? 28 : 44;
+    var y = compact ? 20 : 32;
+    var step = (w - padX * 2) / (TIMELINE.length - 1);
+
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Historical progression of bottle weaning guidelines from 1978 to 2025">');
+    parts.push('<title>Bottle Weaning Guideline Timeline 1978 to Today</title>');
+    parts.push('<line x1="' + padX + '" y1="' + y + '" x2="' + (w - padX) + '" y2="' + y + '" stroke="#A8A29E" stroke-width="3"/>');
+
+    TIMELINE.forEach(function(item, idx) {
+      var cx = padX + idx * step;
+      var isAct = item.id === activeId;
+      parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + y + '" r="' + (isAct ? 7.5 : 5.5) + '" fill="' + (isAct ? '#0F665D' : '#FFFFFF') + '" stroke="#0F665D" stroke-width="2.5"/>');
+      parts.push('<text x="' + cx.toFixed(1) + '" y="' + (y + (compact ? 18 : 22)) + '" text-anchor="middle" font-size="' + (compact ? 9.5 : 11) + '" font-weight="' + (isAct ? 800 : 600) + '" fill="' + (isAct ? '#0F665D' : '#44403C') + '">' + esc(item.short) + '</text>');
+      if (!compact) {
+        var topLbl = idx === 0 ? "~12m" : idx === 1 ? "16.8m survey" : idx === 2 ? "12-14m" : idx === 3 ? "12-18m" : idx === 4 ? "No RCT" : "Sleep >12m";
+        parts.push('<text x="' + cx.toFixed(1) + '" y="' + (y - 13) + '" text-anchor="middle" font-size="9.5" fill="#57534E">' + esc(topLbl) + '</text>');
+      }
+    });
+
+    parts.push('</svg>');
+    return parts.join("");
+  }
+
+  /* =================== DOSE MODIFIER EVALUATOR =================== */
+  function evaluateModifiers(contents, timing, volume) {
+    var tier = "low";
+    var badge = "Lower Risk / Precautionary Window";
+    var caries = "";
+    var iron = "";
+    var obesity = "";
+
+    if (contents === "sweet") {
+      tier = "high";
+      badge = "High-Priority Target: Eliminate at Any Age";
+      caries = "Free sugars strongly drive ECC (Feldens 2010: non-milk liquids in bottle at 12 mo -> severe ECC age 4, RR 1.41 [1.08-1.86]; Tanaka 2013 associated)." + (timing === "bed" ? " Nocturnal low saliva further amplifies pooling." : "");
+      obesity = "Liquid sugar calories add excess energy; bedtime bottles carry stronger observational weight signals (Gooze unadj bedtime OR 1.55 [1.21-1.98]).";
+    } else if (contents === "water") {
+      caries = "No cariogenic substrate. Plain water does not feed enamel-demineralizing bacteria even at night.";
+      obesity = "Zero liquid calories. Transitioning to an open cup (~6-24 mo) remains developmentally preferred.";
+    } else if (contents === "milk") {
+      if (timing === "bed") {
+        tier = "high";
+        badge = "High-Priority Target: End Nocturnal Bottle by ~12 mo";
+        caries = "Low nocturnal saliva + lactose pooling raises ECC risk (Generation R ~age 3 aOR 1.52 [1.20-1.93]; Cheng 2025 36-mo dmfs ratio 1.88 [1.22-2.91]; Olatosi aOR 4.50 [1.82-11.11]).";
+        obesity = "Bedtime bottles show stronger links than daytime-only (Gooze unadj bedtime OR 1.55 [1.21-1.98], both 1.62 vs daytime 1.40 NS; Cheng 2025 24-mo aOR 1.90 [1.06-3.38]).";
+      } else if (timing === "ondemand") {
+        tier = "mod";
+        badge = "Moderate Priority: Shift to Scheduled Meals";
+        caries = "Frequent grazing increases tooth contact (>3 bottles/day at 12 mo, Feldens 2018 aRR ~1.4 p=.07). Brush with fluoride toothpaste.";
+        obesity = "On-demand milk bottles facilitate excess liquid calories; counselling RCTs reduced bottles without proving BMI reduction (Bonuck 2014 OR 1.02 [0.5-2.0]).";
+      } else {
+        caries = "Limited direct evidence for daytime-only milk bottles at 12-18 mo; cow's milk is least cariogenic experimentally. Brush teeth regularly.";
+        obesity = "Daytime-only bottle at 24 mo was non-significant in Gooze (unadj OR 1.40 [0.88-2.20]). 12 vs 18 mo not isolated.";
+      }
+    } else if (contents === "formula") {
+      if (timing === "bed") {
+        tier = "high";
+        badge = "High-Priority Target: End Nocturnal Bottle by ~12 mo";
+        caries = "Nocturnal formula pooling increases ECC (Cheng 2025 mostly milk/formula, 36-mo dmfs ratio 1.88 [1.22-2.91]). Formulas with non-milk sugars appear more cariogenic than lactose-only.";
+        obesity = "Sleep bottles at 24 mo associated with overweight at 3-4 y (Cheng 2025 aOR 1.90 [1.06-3.38]).";
+      } else if (timing === "ondemand") {
+        tier = "mod";
+        badge = "Moderate Priority: Scheduled Meals & Cup Skills";
+        caries = "Formula cariogenicity varies by sugar type (rat studies & 2016 human review, inconclusive). Frequent sipping increases exposure.";
+        obesity = "Excess liquid calories possible; AAP 2026 advises no routine toddler formula.";
+      } else {
+        caries = "Lower risk with meals followed by brushing; check whether formula contains added non-milk sugars.";
+        obesity = "Serve with meals; AAP 2026 notes no routine toddler formula unless clinically indicated.";
+      }
+    }
+
+    // Iron logic anchored strictly to milk volume & contents
+    if (contents === "formula") {
+      iron = "Iron-fortified formula is NOT equivalent to cow's milk: protective against ID (Gunaseelan aOR 0.10 [0.04-0.30]; WHO 2023 animal milk vs formula ID RR 2.33 [1.40-3.86]).";
+    } else if (volume === "gt500") {
+      if (tier === "low") {
+        tier = "high";
+        badge = "High-Priority Target: Cap Cow's Milk Volume";
+      } else if (tier === "mod") {
+        tier = "high";
+        badge = "High-Priority Target: Volume + Grazing";
+      }
+      iron = "Primary iron driver (>500-750 mL/day regardless of container): Gunaseelan >500 mL ID aOR 1.61 (1.17-2.21); Parkin severe IDA median 1,065 vs 500 mL/day; Maguire 2013 ~3.6% lower ferritin per 250 mL cup. Sippy litre is not safer than bottle litre.";
+    } else {
+      iron = "Capped cow's milk (~500 mL / 2 cups/day; AAP 2026 <24 oz/day) maintains vitamin D >75 nmol/L with minimal ferritin cost for most toddlers (Maguire 2013). Adjusted bottle-only OR 1.10 (0.76-1.61 NS, Gunaseelan).";
+    }
+
+    return { tier: tier, badge: badge, caries: caries, iron: iron, obesity: obesity };
+  }
+
+  /* =================== RENDER RESPONSIVE VIEW =================== */
+  function renderResponsive() {
+    // 1. Outcome cards
+    var cardsEl = document.getElementById("resp-outcome-cards");
+    cardsEl.innerHTML = OUTCOMES.map(function(o) {
+      return '<article class="o-card">' +
+        '<h3>' + esc(o.title) + '</h3>' +
+        '<div class="o-grades">' +
+          '<div class="o-grade-box"><span class="o-grade-label">Association</span><span class="badge ' + toneClass(o.assocTone) + '">' + esc(o.assoc) + '</span></div>' +
+          '<div class="o-grade-box"><span class="o-grade-label">Causal Confidence</span><span class="badge ' + toneClass(o.causalTone) + '">' + esc(o.causal) + '</span></div>' +
+        '</div>' +
+        '<p class="o-meta"><strong>Key figures:</strong> ' + esc(o.headline) + '</p>' +
+        '<p class="o-meta"><strong>Drivers:</strong> ' + esc(o.drivers) + '</p>' +
+        '<p class="o-meta"><strong>Threshold:</strong> ' + esc(o.threshold) + '</p>' +
+      '</article>';
+    }).join("");
+
+    // 2. Forest filters
+    var filtEl = document.getElementById("resp-forest-filters");
+    var filtItems = [{ id: "all", label: "All domains (" + STUDIES.length + ")" }].concat(
+      OUTCOMES.map(function(o) { return { id: o.id, label: o.short }; })
+    );
+    filtEl.innerHTML = filtItems.map(function(f) {
+      return '<button type="button" class="pill-btn" data-filter="' + f.id + '" aria-pressed="' + (state.respFilter === f.id ? "true" : "false") + '">' + esc(f.label) + '</button>';
+    }).join("");
+
+    renderRespForest();
+
+    // 3. Modifier buttons & result
+    renderRespModControls();
+    renderRespModResult();
+
+    // 4. Timeline
+    document.getElementById("resp-timeline-svg").innerHTML = buildTimelineSVG("2022-25", false);
+    document.getElementById("resp-timeline-list").innerHTML = TIMELINE.map(function(t) {
+      return '<li class="tl-item">' +
+        '<div class="tl-head"><span class="tl-year">' + esc(t.year) + '</span><span class="tl-body-tag">' + esc(t.bodies) + '</span><span class="badge b-mod">' + esc(t.months) + '</span></div>' +
+        '<p class="tl-desc"><strong>Basis:</strong> ' + esc(t.basis) + ' ' + esc(t.detail) + '</p>' +
+      '</li>';
+    }).join("");
+
+    // 5. Guidelines
+    document.getElementById("resp-guidelines-svg").innerHTML = buildGuidelinesSVG(GUIDELINES, false);
+    document.getElementById("resp-guidelines-tbody").innerHTML = GUIDELINES.map(function(g) {
+      return '<tr>' +
+        '<th scope="row">' + esc(g.name) + '</th>' +
+        '<td>' + esc(g.bottleText) + '</td>' +
+        '<td>' + esc(g.cupMilk) + '</td>' +
+        '<td>' + esc(g.rationale) + '</td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  function renderRespForest() {
+    var rows = state.respFilter === "all" ? STUDIES : STUDIES.filter(function(s) { return s.domain === state.respFilter; });
+    document.getElementById("resp-forest-container").innerHTML = buildForestSVG(rows, false);
+
+    // Accessible table
+    var tbl = '<table><caption>Plotted Study Estimates (' + rows.length + ' entries)</caption>' +
+      '<thead><tr><th scope="col">Study &amp; Context</th><th scope="col">Type</th><th scope="col">Estimate (95% CI)</th><th scope="col">Key Caveat</th></tr></thead><tbody>' +
+      rows.map(function(r) {
+        var typeLbl = r.type === "rct" ? "RCT" : (r.type === "crude" ? "Unadjusted" : (r.type === "unlabeled" ? "Adjustment unlabeled" : "Adjusted obs."));
+        return '<tr><td>' + esc(r.label) + '</td><td>' + typeLbl + '</td><td>' + esc(r.metric + " " + r.est.toFixed(2) + " (" + r.lo.toFixed(2) + "-" + r.hi.toFixed(2) + ")") + '</td><td>' + esc(r.note) + '</td></tr>';
+      }).join("") +
+      '</tbody></table>';
+    document.getElementById("resp-forest-table-wrap").innerHTML = tbl;
+  }
+
+  function renderRespModControls() {
+    function makeBtns(containerId, list, key, activeVal) {
+      document.getElementById(containerId).innerHTML = list.map(function(opt) {
+        return '<button type="button" class="pill-btn" data-mod-key="' + key + '" data-mod-val="' + opt.id + '" aria-pressed="' + (activeVal === opt.id ? "true" : "false") + '">' + esc(opt.label) + '</button>';
+      }).join("");
+    }
+    makeBtns("resp-mod-contents", MOD_OPTIONS.contents, "modContents", state.modContents);
+    makeBtns("resp-mod-timing", MOD_OPTIONS.timing, "modTiming", state.modTiming);
+    makeBtns("resp-mod-volume", MOD_OPTIONS.volume, "modVolume", state.modVolume);
+  }
+
+  function renderRespModResult() {
+    var res = evaluateModifiers(state.modContents, state.modTiming, state.modVolume);
+    var box = document.getElementById("resp-mod-result");
+    box.className = "mod-result tier-" + res.tier;
+    var bCls = res.tier === "high" ? "b-high" : (res.tier === "mod" ? "b-mod" : "b-firm");
+    box.innerHTML =
+      '<div class="mod-res-head">' +
+        '<strong>Combined Exposure Assessment</strong>' +
+        '<span class="badge ' + bCls + '">' + esc(res.badge) + '</span>' +
+      '</div>' +
+      '<div class="mod-res-grid">' +
+        '<div class="mod-box"><h4>Dental Caries (ECC)</h4><p style="margin:0">' + esc(res.caries) + '</p></div>' +
+        '<div class="mod-box"><h4>Iron / IDA</h4><p style="margin:0">' + esc(res.iron) + '</p></div>' +
+        '<div class="mod-box"><h4>Overweight / Obesity</h4><p style="margin:0">' + esc(res.obesity) + '</p></div>' +
+      '</div>';
+  }
+
+  /* =================== RENDER CHARM 480x480 TOUCH VIEW =================== */
+  function renderCharm() {
+    // Tabs
+    var tabs = document.querySelectorAll(".c-tab");
+    tabs.forEach(function(btn) {
+      var isAct = btn.getAttribute("data-pane") === state.charmTab;
+      btn.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+    ["outcomes", "modifiers", "timeline", "guidelines"].forEach(function(p) {
+      var pane = document.getElementById("c-pane-" + p);
+      pane.classList.toggle("active", p === state.charmTab);
+    });
+
+    renderCharmOutcomes();
+    renderCharmModifiers();
+    renderCharmTimeline();
+    renderCharmGuidelines();
+  }
+
+  function renderCharmOutcomes() {
+    document.getElementById("c-outcome-btns").innerHTML = OUTCOMES.map(function(o) {
+      return '<button type="button" class="c-btn" data-c-outcome="' + o.id + '" aria-pressed="' + (state.charmOutcome === o.id ? "true" : "false") + '">' + esc(o.short) + '</button>';
+    }).join("");
+
+    var cur = OUTCOMES.find(function(o) { return o.id === state.charmOutcome; }) || OUTCOMES[0];
+    var rows = STUDIES.filter(function(s) { return s.domain === cur.id; }).slice(0, 3);
+    var detail = document.getElementById("c-outcome-detail");
+    detail.innerHTML =
+      '<div class="c-card-head">' +
+        '<h2 class="c-card-title">' + esc(cur.title) + '</h2>' +
+      '</div>' +
+      '<div class="c-badges">' +
+        '<span class="c-mini-badge ' + toneClass(cur.assocTone) + '">Assoc: ' + esc(cur.assoc) + '</span>' +
+        '<span class="c-mini-badge ' + toneClass(cur.causalTone) + '">Causal: ' + esc(cur.causal) + '</span>' +
+      '</div>' +
+      '<div class="c-svg-box">' + buildForestSVG(rows, true) + '</div>' +
+      '<p class="c-copy"><strong>Drivers:</strong> ' + esc(cur.drivers) + '</p>' +
+      '<p class="c-copy"><strong>Threshold:</strong> ' + esc(cur.threshold) + '</p>';
+  }
+
+  function renderCharmModifiers() {
+    function makeC(id, list, key, val) {
+      document.getElementById(id).innerHTML = list.map(function(opt) {
+        return '<button type="button" class="c-btn" data-mod-key="' + key + '" data-mod-val="' + opt.id + '" aria-pressed="' + (val === opt.id ? "true" : "false") + '">' + esc(opt.label) + '</button>';
+      }).join("");
+    }
+    makeC("c-mod-contents", MOD_OPTIONS.contents, "modContents", state.modContents);
+    makeC("c-mod-timing", MOD_OPTIONS.timing, "modTiming", state.modTiming);
+    makeC("c-mod-volume", MOD_OPTIONS.volume, "modVolume", state.modVolume);
+
+    var res = evaluateModifiers(state.modContents, state.modTiming, state.modVolume);
+    var bCls = res.tier === "high" ? "b-high" : (res.tier === "mod" ? "b-mod" : "b-firm");
+    document.getElementById("c-mod-detail").innerHTML =
+      '<div class="c-card-head">' +
+        '<span class="c-mini-badge ' + bCls + '">' + esc(res.badge) + '</span>' +
+      '</div>' +
+      '<ul class="c-list">' +
+        '<li><strong>ECC:</strong> ' + esc(res.caries) + '</li>' +
+        '<li><strong>Iron:</strong> ' + esc(res.iron) + '</li>' +
+        '<li><strong>Weight:</strong> ' + esc(res.obesity) + '</li>' +
+      '</ul>' +
+      '<p class="c-copy"><strong>Guardrails:</strong> Brush w/ fluoride (OR 0.39). Avoid all-day valved sippy. Individualize dysphagia/growth.</p>';
+  }
+
+  function renderCharmTimeline() {
+    document.getElementById("c-tl-btns").innerHTML = TIMELINE.map(function(t) {
+      return '<button type="button" class="c-btn" data-c-tl="' + t.id + '" aria-pressed="' + (state.charmTimeline === t.id ? "true" : "false") + '">' + esc(t.short) + '</button>';
+    }).join("");
+    document.getElementById("c-tl-svg").innerHTML = buildTimelineSVG(state.charmTimeline, true);
+
+    var cur = TIMELINE.find(function(t) { return t.id === state.charmTimeline; }) || TIMELINE[0];
+    document.getElementById("c-tl-detail").innerHTML =
+      '<div class="c-card-head">' +
+        '<h2 class="c-card-title">' + esc(cur.year + ": " + cur.bodies) + '</h2>' +
+      '</div>' +
+      '<div class="c-badges"><span class="c-mini-badge b-mod">Target: ' + esc(cur.months) + '</span></div>' +
+      '<p class="c-copy"><strong>Source basis:</strong> ' + esc(cur.basis) + '</p>' +
+      '<p class="c-copy">' + esc(cur.detail) + '</p>' +
+      '<p class="c-copy"><strong>Key fact:</strong> No guideline cites a randomized trial of bottle-weaning age.</p>';
+  }
+
+  function renderCharmGuidelines() {
+    document.getElementById("c-g-btns").innerHTML = GUIDELINES.map(function(g) {
+      return '<button type="button" class="c-btn" data-c-g="' + g.id + '" aria-pressed="' + (state.charmGuideline === g.id ? "true" : "false") + '">' + esc(g.short) + '</button>';
+    }).join("");
+    var cur = GUIDELINES.find(function(g) { return g.id === state.charmGuideline; }) || GUIDELINES[0];
+    document.getElementById("c-g-svg").innerHTML = buildGuidelinesSVG([cur], true);
+    document.getElementById("c-g-detail").innerHTML =
+      '<div class="c-card-head">' +
+        '<h2 class="c-card-title">' + esc(cur.name) + '</h2>' +
+      '</div>' +
+      '<p class="c-copy"><strong>Bottle target:</strong> ' + esc(cur.bottleText) + '</p>' +
+      '<p class="c-copy"><strong>Cup &amp; milk:</strong> ' + esc(cur.cupMilk) + '</p>' +
+      '<p class="c-copy"><strong>Basis:</strong> ' + esc(cur.rationale) + '</p>';
+  }
+
+  /* =================== RUNTIME CHARM 480x480 DETECTION (NO URL PARAM) =================== */
+  function detectCharmMode() {
+    var w = window.innerWidth || document.documentElement.clientWidth;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    var aspect = h > 0 ? (w / h) : 1;
+    var hasTouch = ("ontouchstart" in window) ||
+      (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) ||
+      (window.matchMedia && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(any-pointer: coarse)").matches));
+
+    // Square display near 480x480 (handles both real touch square displays and 480x480 viewport tests)
+    var isExactSquare480 = (w >= 440 && w <= 520 && h >= 440 && h <= 520 && aspect >= 0.90 && aspect <= 1.12);
+    var isTouchSquare = (Boolean(hasTouch) && w >= 360 && w <= 600 && h >= 360 && h <= 600 && aspect >= 0.82 && aspect <= 1.22);
+    var isCharm = isExactSquare480 || isTouchSquare;
+
+    document.documentElement.classList.toggle("charm-mode", isCharm);
+    return isCharm;
+  }
+
+  /* =================== EVENT DELEGATION =================== */
+  document.addEventListener("click", function(e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+
+    if (btn.hasAttribute("data-filter")) {
+      state.respFilter = btn.getAttribute("data-filter");
+      document.querySelectorAll("#resp-forest-filters button").forEach(function(b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-filter") === state.respFilter ? "true" : "false");
+      });
+      renderRespForest();
+      return;
+    }
+
+    if (btn.hasAttribute("data-mod-key")) {
+      var k = btn.getAttribute("data-mod-key");
+      var v = btn.getAttribute("data-mod-val");
+      state[k] = v;
+      renderRespModControls();
+      renderRespModResult();
+      renderCharmModifiers();
+      return;
+    }
+
+    if (btn.hasAttribute("data-pane")) {
+      state.charmTab = btn.getAttribute("data-pane");
+      renderCharm();
+      return;
+    }
+
+    if (btn.hasAttribute("data-c-outcome")) {
+      state.charmOutcome = btn.getAttribute("data-c-outcome");
+      renderCharmOutcomes();
+      return;
+    }
+
+    if (btn.hasAttribute("data-c-tl")) {
+      state.charmTimeline = btn.getAttribute("data-c-tl");
+      renderCharmTimeline();
+      return;
+    }
+
+    if (btn.hasAttribute("data-c-g")) {
+      state.charmGuideline = btn.getAttribute("data-c-g");
+      renderCharmGuidelines();
+      return;
+    }
+  });
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(detectCharmMode, 60);
+  });
+  window.addEventListener("orientationchange", detectCharmMode);
+
+  /* =================== INIT =================== */
+  detectCharmMode();
+  renderResponsive();
+  renderCharm();
+})();
+</script>
+</body>
+</html>
